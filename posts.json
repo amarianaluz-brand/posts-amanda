@@ -50,7 +50,7 @@
    "tipo": "carrossel",
    "quem": "mari",
    "status": "planejado",
-   "versao": 8,
+   "versao": 9,
    "legenda": "",
    "historico": [
     {
@@ -76,6 +76,12 @@
      "quando": "18/12, noite",
      "quem": "Mari",
      "texto": "Capa com a frase da trend, sem o slide das unhas, \"Inovei muito nas receitinhas fitness\", uma fonte só e sem tarja."
+    },
+    {
+     "versao": 9,
+     "quando": "19/12, tarde",
+     "quem": "Mari",
+     "texto": "Capa com a frase no mesmo tamanho de fonte do post da Sephora (84 px), em duas linhas, fora do cabelo."
     }
    ],
    "slides": [
@@ -123,9 +129,9 @@
    "tipo": "carrossel",
    "quem": "mari",
    "status": "ajuste_pedido",
-   "versao": 4,
+   "versao": 5,
    "legenda": "Fiz a minha retrospectiva fitness e os números não mentem 😅\nVontade de desistir: 41x. Desisti: 0x. Pé: quebrado.\nQual dessas você também bateu a meta? Me conta aqui 🧡",
-   "nota": "A capa está em prévia (baixa resolução) até você escolher A ou B. No miolo ainda falta trocar a foto dos docinhos pela do copo de doce com pretzel.",
+   "nota": "No miolo ainda falta trocar a foto dos docinhos pela do copo de doce com pretzel.",
    "historico": [
     {
      "versao": 1,
@@ -150,6 +156,12 @@
      "quando": "19/12, manhã",
      "quem": "Mari",
      "texto": "Duas opções de capa para você escolher: A \"Retrospectiva fitness 2026\" e B \"Esse ano eu...\"."
+    },
+    {
+     "versao": 5,
+     "quando": "19/12, tarde",
+     "quem": "Mari",
+     "texto": "Título no mesmo tamanho de fonte do post da Sephora (84 px), bege, centralizado no topo."
     }
    ],
    "slides": [
@@ -164,20 +176,7 @@
     "artes/2026-12-29-retrospectiva-fitness/09.jpg",
     "artes/2026-12-29-retrospectiva-fitness/10.jpg"
    ],
-   "capa": "artes/2026-12-29-retrospectiva-fitness/capa.jpg",
-   "opcoes": {
-    "pergunta": "Qual capa você prefere?",
-    "itens": [
-     {
-      "rotulo": "Capa A",
-      "img": "artes/2026-12-29-retrospectiva-fitness/opcao-a.jpg"
-     },
-     {
-      "rotulo": "Capa B",
-      "img": "artes/2026-12-29-retrospectiva-fitness/opcao-b.jpg"
-     }
-    ]
-   }
+   "capa": "artes/2026-12-29-retrospectiva-fitness/capa.jpg"
   },
   {
    "id": "2026-12-25-reels-amanda",
