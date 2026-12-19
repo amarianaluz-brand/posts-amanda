@@ -12,7 +12,7 @@
 <div id="app">
   <header class="topo">
     <span class="usuario" id="usuario"></span>
-    <span class="selo">prévia do feed · StudioLuz</span>
+    <button class="selo" id="trocar-quem" title="Trocar quem está usando">você: <b id="quem-sou"></b> · trocar</button>
   </header>
 
   <section class="perfil">
@@ -52,6 +52,16 @@
 </div>
 
 <div class="aviso" id="aviso" hidden></div>
+<div class="entrada" id="entrada" hidden>
+  <div class="entrada-caixa">
+    <img src="artes/perfil/avatar.jpg" alt="" class="entrada-avatar">
+    <h2>Quem está aqui?</h2>
+    <p>Assim cada aprovação e cada pedido ficam com o nome certo.</p>
+    <div class="entrada-nomes" id="e-nomes"></div>
+    <label for="e-outro">Outro nome</label>
+    <div class="entrada-outro"><input id="e-outro" type="text" autocomplete="name" placeholder="Seu nome"><button class="botao azul" id="e-entrar">Entrar</button></div>
+  </div>
+</div>
 <script src="app.js"></script>
 </body>
 </html>

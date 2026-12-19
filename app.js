@@ -10,6 +10,10 @@ const ICONES = {
   reels: 'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm6 6.2v6.6a.5.5 0 0 0 .76.43l5.4-3.3a.5.5 0 0 0 0-.86l-5.4-3.3a.5.5 0 0 0-.76.43Z'
 };
 let D = null, aba = 'feed', aberto = null, gravacao = null;
+/* quem está usando o link: perguntado a cada vez que o link é aberto (vale para a aba aberta) */
+const NOMES_FIXOS = ['Amanda', 'Mari'];
+let autor = '';
+try { autor = sessionStorage.getItem(CHAVE + '-quem') || ''; } catch { autor = ''; }
 
 const $ = (s) => document.querySelector(s);
 function el(tag, attrs = {}, ...filhos) {
@@ -50,21 +54,32 @@ const agora = () => new Date().toLocaleString('pt-BR', { day: '2-digit', month: 
 /* ---------- estado local ---------- */
 let remotas = [];
 function lerLocal() { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } }
-function ler() {
+function lerTudo() {
   const vistos = new Set(remotas.map((a) => a.uid));
   return [...remotas, ...lerLocal().filter((a) => !vistos.has(a.uid)).map((a) => ({ ...a, local: true }))];
+}
+/* desfazer não apaga nada: grava uma ação 'desfazer' que anula a ação 'alvo' */
+function desfeitas() { const m = new Map(); lerTudo().filter((a) => a.tipo === 'desfazer').forEach((a) => m.set(a.alvo, a)); return m; }
+function ler() { const d = desfeitas(); return lerTudo().filter((a) => a.tipo !== 'desfazer' && !d.has(a.uid)); }
+function historicoDe(id) { const d = desfeitas(); return lerTudo().filter((a) => a.id === id && a.tipo !== 'desfazer').map((a) => ({ ...a, desfeita: d.get(a.uid) })); }
+const nomeDe = (a) => a.autor || 'sem nome';
+function desfazer(a, depois) {
+  if (!confirm('Desfazer isto?\n\n' + nomeDe(a) + ', ' + a.quando + ': ' + (a.id === 'ideias' ? (a.texto || 'mensagem') : textoDa(a)))) return;
+  gravar({ id: a.id, tipo: 'desfazer', alvo: a.uid, versao: a.versao || 0, quando: agora(), texto: 'desfez: ' + (a.id === 'ideias' ? (a.texto || 'mensagem') : textoDa(a)) });
+  avisar('Desfeito.'); if (depois) depois(); else { montarGrade(); if (aberto) desenhar(); }
 }
 function arquivoB64(blob) {
   return new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => ok(''); r.readAsDataURL(blob); });
 }
 async function gravar(acao, extra = {}) {
-  acao.uid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  acao.uid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6); acao.autor = autor;
   const lista = lerLocal(); lista.push(acao);
   try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch { /* sem armazenamento: segue só na tela */ }
-  if (!ENVIO_URL) return;
+  if (!ENVIO_URL) return acao;
   const corpo = { ...acao, ...extra };
   if (extra.audioBlob) { corpo.audioB64 = await arquivoB64(extra.audioBlob); corpo.audioMime = extra.audioBlob.type; delete corpo.audioBlob; }
   fetch(ENVIO_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(corpo) }).then(() => setTimeout(carregarRemotas, 2500)).catch(() => {});
+  return acao;
 }
 function carregarRemotas() {
   if (!ENVIO_URL) return Promise.resolve();
@@ -91,9 +106,15 @@ function statusDe(p) {
   if (!ult) return p.status;
   return ult.tipo === 'aprovar' ? 'aprovado' : 'ajuste_pedido';
 }
-function avisar(txt) {
-  const a = $('#aviso'); a.textContent = txt; a.hidden = false;
-  clearTimeout(avisar.t); avisar.t = setTimeout(() => (a.hidden = true), 3200);
+function avisar(txt, acao) {
+  const a = $('#aviso');
+  a.replaceChildren(txt, ...(acao && acao.uid ? [el('button', { class: 'desfazer-aviso', onclick: () => { a.hidden = true; desfazerJa(acao); } }, 'Desfazer')] : []));
+  a.hidden = false; clearTimeout(avisar.t); avisar.t = setTimeout(() => (a.hidden = true), acao ? 7000 : 3200);
+}
+/* desfazer pelo aviso logo depois da ação: sem pergunta, foi agora */
+function desfazerJa(a) {
+  gravar({ id: a.id, tipo: 'desfazer', alvo: a.uid, versao: a.versao || 0, quando: agora(), texto: 'desfez: ' + (a.id === 'ideias' ? (a.texto || 'mensagem') : textoDa(a)) });
+  avisar('Desfeito.'); montarGrade(); if (aberto) desenhar();
 }
 
 /* ---------- perfil e grade ---------- */
@@ -232,13 +253,15 @@ function desenhar() {
     el('div', { class: 'legenda-post' + (p.legenda ? '' : ' vazia') }, p.legenda || (doCliente ? 'A legenda é sua.' : 'Legenda ainda a definir.'))));
 
   const linhas = [...(p.historico || []).map((h) => ({ ...h, classe: h.quem === 'Amanda' ? 'amanda' : '' })),
-    ...minhas.map((a) => ({ versao: a.versao, quando: a.quando, quem: 'Amanda', classe: 'amanda', pendente: !!a.local, texto: textoDa(a), momento: a.momento, quadro: a.quadro }))];
+    ...historicoDe(p.id).map((a) => ({ versao: a.versao, quando: a.quando, quem: nomeDe(a), classe: (a.autor === 'Amanda' ? 'amanda' : 'outro') + (a.desfeita ? ' desfeita' : ''), pendente: !!a.local, texto: textoDa(a), momento: a.momento, quadro: a.quadro, acao: a }))];
   corpo.push(el('div', { class: 'bloco' }, el('h3', {}, 'Histórico deste post'),
     linhas.length ? el('ul', { class: 'historico' }, linhas.map((h) => el('li', { class: h.classe },
       el('div', { class: 'cab' }, el('b', {}, h.quem), ' · ' + h.quando + ' · v' + h.versao, h.pendente && el('span', { class: 'pendente' }, 'só neste aparelho')),
       h.momento != null && el('button', { class: 'botao', style: 'margin:4px 0', onclick: () => irPara(h.momento) }, '▶ ir para ' + fmtT(h.momento)),
       h.quadro && el('img', { src: h.quadro, alt: 'Quadro do vídeo em ' + fmtT(h.momento || 0), style: 'width:64px;display:block;margin:4px 0;border-radius:6px' }),
-      el('div', {}, h.texto)))) : el('div', { class: 'dica' }, 'Ainda sem pedidos.')));
+      el('div', { class: 'texto-h' }, h.texto),
+      h.acao && h.acao.desfeita && el('div', { class: 'dica' }, 'Desfeito por ' + nomeDe(h.acao.desfeita) + ' · ' + h.acao.desfeita.quando),
+      h.acao && !h.acao.desfeita && el('button', { class: 'link-desfazer', onclick: () => desfazer(h.acao) }, 'Desfazer')))) : el('div', { class: 'dica' }, 'Ainda sem pedidos.')));
 
   $('#folha-corpo').replaceChildren(...corpo.filter(Boolean));
 }
@@ -252,14 +275,14 @@ function textoDa(a) {
   return [a.momento != null && fmtT(a.momento) + ':', a.slide && 'Slide ' + a.slide + ':', a.texto, a.audio && '🎙 áudio de ' + a.audio + ' s', a.ref && 'Referência: ' + a.ref, a.fundo && 'Foto de fundo: ' + a.fundo].filter(Boolean).join(' ');
 }
 const base = (tipo, extra = {}) => ({ id: aberto.id, tipo, versao: aberto.versao, quando: agora(), ...extra });
-function aprovar() { gravar(base('aprovar')); desenhar(); avisar('Versão ' + aberto.versao + ' aprovada.'); }
-function escolher(rotulo) { gravar(base('opcao', { texto: rotulo })); desenhar(); avisar(rotulo + ' escolhida.'); }
-function mudarData(tipo) {
+async function aprovar() { const a = await gravar(base('aprovar')); desenhar(); avisar('Versão ' + aberto.versao + ' aprovada.', a); }
+async function escolher(rotulo) { const a = await gravar(base('opcao', { texto: rotulo })); desenhar(); avisar(rotulo + ' escolhida.', a); }
+async function mudarData(tipo) {
   const iso = $('#f-data').value; if (!iso) return avisar('Escolha uma data.');
-  gravar(base(tipo, { dataIso: iso, texto: dataCurta(iso) })); desenhar(); avisar('Pedido anotado: ' + dataCurta(iso) + '. A Mari confirma.');
+  const a = await gravar(base(tipo, { dataIso: iso, texto: dataCurta(iso) })); desenhar(); avisar('Pedido anotado: ' + dataCurta(iso) + '. A Mari confirma.', a);
 }
-function pedirStandby() { gravar(base('standby')); desenhar(); avisar('Pedido anotado: o post vai para o stand-by.'); }
-function voltarFeed() { gravar(base('feed')); desenhar(); avisar('Pedido anotado: o post volta ao feed.'); }
+async function pedirStandby() { const a = await gravar(base('standby')); desenhar(); avisar('Pedido anotado: o post vai para o stand-by.', a); }
+async function voltarFeed() { const a = await gravar(base('feed')); desenhar(); avisar('Pedido anotado: o post volta ao feed.', a); }
 function alternarForm(mostrar) {
   const f = $('#form'); f.hidden = !mostrar; if (mostrar) alternarForm.quadro = alternarForm.quadro || '';
   if (mostrar) { const s = $('#f-slide'); if (s && carrossel.trilho.atual) s.value = String(carrossel.trilho.atual + 1); f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -283,7 +306,7 @@ function enviarAjuste() {
   const acao = base('ajuste', { slide: v('#f-slide'), momento: mom, quadro: mom != null ? (alternarForm.quadro || '') : '', texto: v('#f-texto'), ref: v('#f-ref'), fundo: v('#f-fundo'), audio: gravacao && gravacao.pronto ? gravacao.segundos : 0 });
   if (!acao.texto && !acao.audio && !acao.ref && !acao.fundo) return avisar('Escreva, grave um áudio ou cole um link.');
   const blob = gravacao && gravacao.pronto ? gravacao.blob : null;
-  gravar(acao, { audioBlob: blob, quadroB64: acao.quadro }); alternarForm.quadro = ''; pararGravacao(true); desenhar(); avisar('Pedido enviado.');
+  gravar(acao, { audioBlob: blob, quadroB64: acao.quadro }); alternarForm.quadro = ''; pararGravacao(true); desenhar(); avisar('Pedido enviado.', acao);
 }
 
 /* ---------- ideias (chat) ---------- */
@@ -294,7 +317,8 @@ function linkar(txt) {
   const partes = String(txt || '').split(/(https?:\/\/\S+)/g);
   return partes.map((x) => (/^https?:\/\//.test(x) ? el('a', { href: x, target: '_blank', rel: 'noopener' }, x) : x));
 }
-const bolhaEu = (a) => el('div', { class: 'bolha eu' }, ...linkar(a.texto), a.audio ? el('div', {}, '🎙 áudio de ' + a.audio + ' s') : null, el('span', { class: 'quando' }, a.quando));
+const bolhaEu = (a) => el('div', { class: 'bolha eu' }, ...linkar(a.texto), a.audio ? el('div', {}, '🎙 áudio de ' + a.audio + ' s') : null,
+  el('span', { class: 'quando' }, nomeDe(a) + ' · ' + a.quando, ' · ', el('a', { href: '#', class: 'link-desfazer', onclick: (e) => { e.preventDefault(); desfazer(a); } }, 'apagar')));
 const bolhaBot = (...c) => el('div', { class: 'bolha bot' }, ...c);
 function pendenteExplicar(ac) {
   const resp = ac.filter((a) => a.tipo === 'ideia_tipo').map((a) => a.ideia), exp = new Set(ac.filter((a) => a.tipo === 'ideia_explica').map((a) => a.ideia));
@@ -310,7 +334,7 @@ function chatView() {
       msgs.push(bolhaEu(a));
       if (!respondida(a.uid)) msgs.push(bolhaBot(PERGUNTA, el('div', { class: 'escolhas' }, OPCOES_TIPO.map(([k, r]) => el('button', { class: 'botao', onclick: () => responderTipo(a, k, r) }, r)))));
     } else if (a.tipo === 'ideia_tipo') {
-      msgs.push(el('div', { class: 'bolha eu' }, a.texto, el('span', { class: 'quando' }, a.quando)));
+      msgs.push(el('div', { class: 'bolha eu' }, a.texto, el('span', { class: 'quando' }, nomeDe(a) + ' · ' + a.quando)));
       if (!explicada(a.ideia)) msgs.push(bolhaBot('Me explica essa referência: o que você gostou nela e o que quer aproveitar? Pode mandar por áudio. 🎙'));
     } else {
       msgs.push(bolhaEu(a));
@@ -371,7 +395,28 @@ document.querySelectorAll('.abas button').forEach((b) => b.addEventListener('cli
 $('#voltar').addEventListener('click', () => { if (history.state && history.state.id) history.back(); else { history.replaceState(null, '', location.pathname); fechar(); } });
 window.addEventListener('popstate', () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && achar(id)) abrir(id, false); else fechar(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && aberto) $('#voltar').click(); });
+function telaDeNome() {
+  return new Promise((ok) => {
+    let ultimo = ''; try { ultimo = localStorage.getItem(CHAVE + '-ultimo') || ''; } catch { /* */ }
+    const t = $('#entrada'), outro = $('#e-outro');
+    const entrar = (nome) => {
+      nome = String(nome || '').trim(); if (!nome) return avisar('Escreva o seu nome.');
+      autor = nome; try { sessionStorage.setItem(CHAVE + '-quem', nome); localStorage.setItem(CHAVE + '-ultimo', nome); } catch { /* */ }
+      t.hidden = true; document.body.style.overflow = ''; $('#quem-sou').textContent = nome; ok();
+    };
+    $('#e-nomes').replaceChildren(...NOMES_FIXOS.map((n) => el('button', { class: 'botao' + (n === ultimo ? ' primario' : ''), onclick: () => entrar(n) }, n)));
+    outro.value = NOMES_FIXOS.includes(ultimo) ? '' : ultimo;
+    $('#e-entrar').onclick = () => entrar(outro.value);
+    outro.onkeydown = (e) => { if (e.key === 'Enter') entrar(outro.value); };
+    if (autor) return entrar(autor);
+    t.hidden = false; document.body.style.overflow = 'hidden';
+  });
+}
+$('#trocar-quem').addEventListener('click', () => { try { sessionStorage.removeItem(CHAVE + '-quem'); } catch { /* */ } autor = ''; telaDeNome().then(() => { montarGrade(); if (aberto) desenhar(); }); });
 fetch('posts.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
   D = d; montarPerfil(); montarGrade(); carregarRemotas();
+  return telaDeNome();
+}).then(() => {
+  $('#quem-sou').textContent = autor;
   const id = decodeURIComponent(location.hash.slice(1)); if (id && achar(id)) abrir(id, false);
 }).catch(() => { $('#grade').replaceChildren(el('p', { class: 'vazio' }, 'Não consegui carregar os posts. Atualize a página.')); });

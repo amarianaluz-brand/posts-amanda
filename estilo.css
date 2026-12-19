@@ -129,3 +129,24 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .composer .gravar.gravando { background: #e03131; color: #fff; }
 .composer .enviar { margin-left: auto; padding: 10px 16px; border-radius: 10px; background: var(--azul); color: #fff; font-weight: 700; }
 .composer audio { max-width: 100%; height: 36px; }
+
+/* quem está usando + desfazer (19/12/2026) */
+.selo b { font-weight: 700; color: var(--tinta); }
+button.selo { cursor: pointer; }
+.entrada { position: fixed; inset: 0; z-index: 50; background: rgba(15,20,25,.55); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.entrada[hidden] { display: none; }
+.entrada-caixa { background: #fff; border-radius: 18px; padding: 24px 20px 20px; width: 100%; max-width: 360px; text-align: center; }
+.entrada-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+.entrada h2 { margin: 10px 0 4px; font-size: 19px; }
+.entrada p { margin: 0 0 16px; color: var(--suave); font-size: 13px; }
+.entrada-nomes { display: flex; gap: 8px; }
+.entrada label { display: block; text-align: left; font-size: 13px; font-weight: 600; margin: 16px 0 4px; }
+.entrada-outro { display: flex; gap: 8px; }
+.entrada-outro input { flex: 1; min-width: 0; font: inherit; padding: 10px; border: 1px solid var(--linha); border-radius: 10px; }
+.entrada-outro .botao { flex: none; }
+.link-desfazer { color: var(--suave); font-size: 12px; text-decoration: underline; padding: 4px 0 0; }
+.historico li.desfeita .texto-h { text-decoration: line-through; color: var(--suave); }
+.historico li.outro { border-left-color: #9775fa; } .historico li.outro::before { background: #9775fa; }
+.aviso { display: flex; align-items: center; gap: 12px; }
+.aviso[hidden] { display: none; }
+.desfazer-aviso { color: #ffd43b; font-weight: 700; padding: 0; }
