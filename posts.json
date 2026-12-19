@@ -129,7 +129,7 @@
    "tipo": "carrossel",
    "quem": "mari",
    "status": "ajuste_pedido",
-   "versao": 5,
+   "versao": 6,
    "legenda": "Fiz a minha retrospectiva fitness e os números não mentem 😅\nVontade de desistir: 41x. Desisti: 0x. Pé: quebrado.\nQual dessas você também bateu a meta? Me conta aqui 🧡",
    "nota": "No miolo ainda falta trocar a foto dos docinhos pela do copo de doce com pretzel.",
    "historico": [
@@ -162,6 +162,12 @@
      "quando": "19/12, tarde",
      "quem": "Mari",
      "texto": "Título no mesmo tamanho de fonte do post da Sephora (84 px), bege, centralizado no topo."
+    },
+    {
+     "versao": 6,
+     "quando": "19/12, tarde",
+     "quem": "Mari",
+     "texto": "Título 15% maior (97 px), em duas versões para você escolher: caixa baixa ou caixa alta."
     }
    ],
    "slides": [
@@ -176,7 +182,20 @@
     "artes/2026-12-29-retrospectiva-fitness/09.jpg",
     "artes/2026-12-29-retrospectiva-fitness/10.jpg"
    ],
-   "capa": "artes/2026-12-29-retrospectiva-fitness/capa.jpg"
+   "capa": "artes/2026-12-29-retrospectiva-fitness/capa.jpg",
+   "opcoes": {
+    "pergunta": "Qual capa você prefere?",
+    "itens": [
+     {
+      "rotulo": "Caixa baixa",
+      "img": "artes/2026-12-29-retrospectiva-fitness/opcao-a.jpg"
+     },
+     {
+      "rotulo": "Caixa alta",
+      "img": "artes/2026-12-29-retrospectiva-fitness/opcao-b.jpg"
+     }
+    ]
+   }
   },
   {
    "id": "2026-12-25-reels-amanda",
