@@ -129,7 +129,7 @@
    "tipo": "carrossel",
    "quem": "mari",
    "status": "ajuste_pedido",
-   "versao": 7,
+   "versao": 8,
    "legenda": "Fiz a minha retrospectiva fitness e os números não mentem 😅\nVontade de desistir: 41x. Desisti: 0x. Pé: quebrado.\nQual dessas você também bateu a meta? Me conta aqui 🧡",
    "historico": [
     {
@@ -173,6 +173,12 @@
      "quando": "19/12",
      "quem": "Mari",
      "texto": "Slide 2: a foto dos docinhos (picolé) foi trocada pelo copo de doce com pretzel (IMG_2454), sem a marca da sorveteria. Texto 7.896x mantido."
+    },
+    {
+     "versao": 8,
+     "quando": "19/12",
+     "quem": "Mari",
+     "texto": "Último slide: texto saiu de cima do rosto. A foto foi reenquadrada e o texto passou para a grama, abaixo do vestido; o título ficou no céu."
     }
    ],
    "slides": [

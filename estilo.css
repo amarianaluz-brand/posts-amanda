@@ -113,3 +113,19 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #0f1419; color: #fff; padding: 10px 16px; border-radius: 24px; z-index: 40; font-size: 13px; max-width: 90vw; text-align: center; }
 .botao { text-decoration: none; color: inherit; display: block; }
 .botao.primario, .botao.azul { color: #fff; }
+
+.chat { grid-column: 1 / -1; padding: 8px 12px 24px; display: flex; flex-direction: column; gap: 8px; }
+.bolha { max-width: 82%; padding: 9px 12px; border-radius: 16px; white-space: pre-wrap; word-break: break-word; }
+.bolha.eu { align-self: flex-end; background: #ffe3ef; border-bottom-right-radius: 4px; }
+.bolha.bot { align-self: flex-start; background: var(--cinza); border-bottom-left-radius: 4px; }
+.bolha a { color: var(--azul); }
+.bolha .quando { display: block; font-size: 11px; color: var(--suave); margin-top: 3px; }
+.bolha .escolhas { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.composer { grid-column: 1 / -1; position: sticky; bottom: 0; background: #fff; border-top: 1px solid var(--linha); padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 8px; }
+.composer textarea { width: 100%; min-height: 64px; padding: 10px; border: 1px solid var(--linha); border-radius: 10px; font: inherit; }
+.composer .linha { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.composer .dica { margin: 0; }
+.composer .gravar { padding: 10px 12px; border-radius: 10px; background: var(--cinza); font-weight: 700; }
+.composer .gravar.gravando { background: #e03131; color: #fff; }
+.composer .enviar { margin-left: auto; padding: 10px 16px; border-radius: 10px; background: var(--azul); color: #fff; font-weight: 700; }
+.composer audio { max-width: 100%; height: 36px; }
