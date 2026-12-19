@@ -1,0 +1,472 @@
+{
+ "atualizado": "2026-12-19",
+ "perfil": {
+  "usuario": "amandajhessy",
+  "nome": "Amanda Jhessy | Nutri",
+  "categoria": "Nutricionista",
+  "posts": "239",
+  "seguidores": "3.642",
+  "seguindo": "2.915",
+  "bio": [
+   "Meu cabelo e meu intestino são temperamentais 🐡",
+   "rotina • comprinhas • endometriose",
+   "@vitalicia.alimentos",
+   "👇 Contato!"
+  ],
+  "link": "linktr.ee/nutriamandajhessy",
+  "destaques": [
+   {
+    "nome": "🛍️",
+    "img": "artes/perfil/destaque-1.jpg"
+   },
+   {
+    "nome": "Sobre mim",
+    "img": "artes/perfil/destaque-2.jpg"
+   },
+   {
+    "nome": "Receitinhas",
+    "img": "artes/perfil/destaque-3.jpg"
+   },
+   {
+    "nome": "Pacientes 💕",
+    "img": "artes/perfil/destaque-4.jpg"
+   },
+   {
+    "nome": "🐡",
+    "img": "artes/perfil/destaque-5.jpg"
+   },
+   {
+    "nome": "🇦🇷",
+    "img": "artes/perfil/destaque-6.jpg"
+   }
+  ],
+  "avatar": "artes/perfil/avatar.jpg"
+ },
+ "posts": [
+  {
+   "id": "2026-12-31-parece-que-eu-nao-fiz-nada",
+   "data": "2026-12-31",
+   "titulo": "Parece que eu não fiz nada esse ano, mas...",
+   "tipo": "carrossel",
+   "quem": "mari",
+   "status": "planejado",
+   "versao": 8,
+   "legenda": "",
+   "historico": [
+    {
+     "versao": 1,
+     "quando": "18/12, 14h36",
+     "quem": "Mari",
+     "texto": "Primeira seleção de fotos, em 20 slides."
+    },
+    {
+     "versao": 1,
+     "quando": "18/12, 14h49",
+     "quem": "Amanda",
+     "texto": "Não gostei. Não é meme, é a trend fofinha de superação: \"Parece que eu não fiz nada esse ano, mas...\". Sem JoinGo e sem \"me arrastaram pra correr\"."
+    },
+    {
+     "versao": 7,
+     "quando": "18/12, tarde",
+     "quem": "Mari",
+     "texto": "Refeito na trend, com os marcos que você ditou, em ordem cronológica e com fotos novas."
+    },
+    {
+     "versao": 8,
+     "quando": "18/12, noite",
+     "quem": "Mari",
+     "texto": "Capa com a frase da trend, sem o slide das unhas, \"Inovei muito nas receitinhas fitness\", uma fonte só e sem tarja."
+    }
+   ],
+   "slides": [
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/01.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/02.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/03.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/04.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/05.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/06.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/07.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/08.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/09.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/10.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/11.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/12.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/13.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/14.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/15.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/16.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/17.jpg"
+   ],
+   "capa": "artes/2026-12-31-parece-que-eu-nao-fiz-nada/capa.jpg"
+  },
+  {
+   "id": "2026-12-30-reels-amanda",
+   "data": "2026-12-30",
+   "titulo": "Reels da Amanda",
+   "tipo": "reels",
+   "quem": "amanda",
+   "status": "planejado",
+   "versao": 1,
+   "legenda": "",
+   "nota": "Espaço reservado para um reels seu. A foto é só para ilustrar o feed: você grava, edita e põe a sua capa.",
+   "previa": true,
+   "historico": [],
+   "slides": [
+    "artes/2026-12-30-reels-amanda/01.jpg"
+   ],
+   "capa": "artes/2026-12-30-reels-amanda/capa.jpg"
+  },
+  {
+   "id": "2026-12-29-retrospectiva-fitness",
+   "data": "2026-12-29",
+   "titulo": "Retrospectiva fitness 2026",
+   "tipo": "carrossel",
+   "quem": "mari",
+   "status": "ajuste_pedido",
+   "versao": 4,
+   "legenda": "Fiz a minha retrospectiva fitness e os números não mentem 😅\nVontade de desistir: 41x. Desisti: 0x. Pé: quebrado.\nQual dessas você também bateu a meta? Me conta aqui 🧡",
+   "nota": "A capa está em prévia (baixa resolução) até você escolher A ou B. No miolo ainda falta trocar a foto dos docinhos pela do copo de doce com pretzel.",
+   "historico": [
+    {
+     "versao": 1,
+     "quando": "14/12",
+     "quem": "Amanda",
+     "texto": "Amou a capa com tarjas laranja e \"2026\" manuscrito."
+    },
+    {
+     "versao": 1,
+     "quando": "18/12, 19h31",
+     "quem": "Amanda",
+     "texto": "Mudou de ideia: sem o sublinhado laranja e sem o \"2026\" em outra fonte. Frase grande, em evidência, numa fonte só (referência @juhpasa). Trocar a foto dos docinhos."
+    },
+    {
+     "versao": 2,
+     "quando": "19/12, manhã",
+     "quem": "Mari",
+     "texto": "Capa refeita pela referência: título enorme no topo, uma fonte só, sem tarja."
+    },
+    {
+     "versao": 4,
+     "quando": "19/12, manhã",
+     "quem": "Mari",
+     "texto": "Duas opções de capa para você escolher: A \"Retrospectiva fitness 2026\" e B \"Esse ano eu...\"."
+    }
+   ],
+   "slides": [
+    "artes/2026-12-29-retrospectiva-fitness/01.jpg",
+    "artes/2026-12-29-retrospectiva-fitness/02.jpg",
+    "artes/2026-12-29-retrospectiva-fitness/03.jpg",
+    "artes/2026-12-29-retrospectiva-fitness/04.jpg",
+    "artes/2026-12-29-retrospectiva-fitness/05.jpg",
+    "artes/2026-12-29-retrospectiva-fitness/06.jpg",
+    "artes/2026-12-29-retrospectiva-fitness/07.jpg",
+    "artes/2026-12-29-retrospectiva-fitness/08.jpg",
+    "artes/2026-12-29-retrospectiva-fitness/09.jpg",
+    "artes/2026-12-29-retrospectiva-fitness/10.jpg"
+   ],
+   "capa": "artes/2026-12-29-retrospectiva-fitness/capa.jpg",
+   "opcoes": {
+    "pergunta": "Qual capa você prefere?",
+    "itens": [
+     {
+      "rotulo": "Capa A",
+      "img": "artes/2026-12-29-retrospectiva-fitness/opcao-a.jpg"
+     },
+     {
+      "rotulo": "Capa B",
+      "img": "artes/2026-12-29-retrospectiva-fitness/opcao-b.jpg"
+     }
+    ]
+   }
+  },
+  {
+   "id": "2026-12-25-reels-amanda",
+   "data": "2026-12-25",
+   "titulo": "Reels da Amanda",
+   "tipo": "reels",
+   "quem": "amanda",
+   "status": "planejado",
+   "versao": 1,
+   "legenda": "",
+   "nota": "Espaço reservado para um reels seu. A foto é só para ilustrar o feed: você grava, edita e põe a sua capa.",
+   "previa": true,
+   "historico": [],
+   "slides": [
+    "artes/2026-12-25-reels-amanda/01.jpg"
+   ],
+   "capa": "artes/2026-12-25-reels-amanda/capa.jpg"
+  },
+  {
+   "id": "2026-12-23-memes-da-passarinha",
+   "data": "2026-12-23",
+   "titulo": "Memes da passarinha",
+   "tipo": "carrossel",
+   "quem": "mari",
+   "status": "planejado",
+   "versao": 3,
+   "legenda": "",
+   "nota": "Os slides 2 (batalha de Natal) e 3 (fominha de blusinha verde) são as suas ideias de 17 e 18/12. As frases deles são proposta: pode trocar.",
+   "historico": [
+    {
+     "versao": 1,
+     "quando": "18/12, 19h15",
+     "quem": "Amanda",
+     "texto": "Amou chocotone, P OSSO, carga e no meu limite. Pediu uma passarinha fominha de blusinha verde."
+    },
+    {
+     "versao": 2,
+     "quando": "19/12, manhã",
+     "quem": "Mari",
+     "texto": "Feitas a batalha de Natal (endobucho de armadura) e a fominha, com a passarinha magra e a sua blusa verde de pétalas."
+    },
+    {
+     "versao": 3,
+     "quando": "19/12, manhã",
+     "quem": "Mari",
+     "texto": "Tudo num carrossel só, em 23/12, começando pelo chocotone."
+    }
+   ],
+   "slides": [
+    "artes/2026-12-23-memes-da-passarinha/01.jpg",
+    "artes/2026-12-23-memes-da-passarinha/02.jpg",
+    "artes/2026-12-23-memes-da-passarinha/03.jpg",
+    "artes/2026-12-23-memes-da-passarinha/04.jpg",
+    "artes/2026-12-23-memes-da-passarinha/05.jpg",
+    "artes/2026-12-23-memes-da-passarinha/06.jpg"
+   ],
+   "capa": "artes/2026-12-23-memes-da-passarinha/capa.jpg"
+  },
+  {
+   "id": "2026-12-22-reels-intestino-do-pai",
+   "data": "2026-12-22",
+   "titulo": "Reels: POV salvei o intestino do meu pai",
+   "tipo": "reels",
+   "quem": "mari",
+   "status": "aprovado",
+   "versao": 2,
+   "legenda": "Ser filha da Vitalícia tem dessas: o intestino do meu pai agradece 😂🍊\nMarca aquele familiar que precisava de uma Amanda em casa 👇",
+   "historico": [
+    {
+     "versao": 1,
+     "quando": "11/12",
+     "quem": "Amanda",
+     "texto": "Quer o áudio do pai no perfil dela, inteiro, em POV, com vídeos dela com o pai e com a granola."
+    },
+    {
+     "versao": 2,
+     "quando": "14/12, noite",
+     "quem": "Mari",
+     "texto": "Texto \"POV: salvo o intestino do meu pai\", fonte branca sem tarja e mais vídeos seus."
+    },
+    {
+     "versao": 2,
+     "quando": "15/12",
+     "quem": "Amanda",
+     "texto": "Gostou. Aprovado."
+    }
+   ],
+   "slides": [
+    "artes/2026-12-22-reels-intestino-do-pai/01.jpg"
+   ],
+   "capa": "artes/2026-12-22-reels-intestino-do-pai/capa.jpg",
+   "video": "artes/2026-12-22-reels-intestino-do-pai/video.mp4"
+  },
+  {
+   "id": "2026-12-22-dezembro-expectativa-x-realidade",
+   "data": "2026-12-22",
+   "titulo": "Dezembro: expectativa x realidade",
+   "tipo": "carrossel",
+   "quem": "mari",
+   "status": "aprovado",
+   "versao": 1,
+   "legenda": "Dezembro começa cheio de planos e termina de pijama 😅\nPé: quebrado. Brilho: intacto.\nVocê está em qual fase? 🧡",
+   "historico": [
+    {
+     "versao": 1,
+     "quando": "18/12, 20h22",
+     "quem": "Amanda",
+     "texto": "Aprovado na prévia do feed (\"Gostei\")."
+    }
+   ],
+   "slides": [
+    "artes/2026-12-22-dezembro-expectativa-x-realidade/01.jpg",
+    "artes/2026-12-22-dezembro-expectativa-x-realidade/02.jpg",
+    "artes/2026-12-22-dezembro-expectativa-x-realidade/03.jpg",
+    "artes/2026-12-22-dezembro-expectativa-x-realidade/04.jpg",
+    "artes/2026-12-22-dezembro-expectativa-x-realidade/05.jpg",
+    "artes/2026-12-22-dezembro-expectativa-x-realidade/06.jpg",
+    "artes/2026-12-22-dezembro-expectativa-x-realidade/07.jpg",
+    "artes/2026-12-22-dezembro-expectativa-x-realidade/08.jpg"
+   ],
+   "capa": "artes/2026-12-22-dezembro-expectativa-x-realidade/capa.jpg"
+  },
+  {
+   "id": "2026-12-21-reels-da-escova",
+   "data": "2026-12-21",
+   "titulo": "Reels da escova",
+   "tipo": "reels",
+   "quem": "amanda",
+   "status": "planejado",
+   "versao": 1,
+   "legenda": "",
+   "nota": "Reels seu: você edita e posta, com a sua capa.",
+   "historico": [
+    {
+     "versao": 1,
+     "quando": "18/12, 19h20",
+     "quem": "Amanda",
+     "texto": "A foto da escova é a capa do reels que ela posta na segunda."
+    }
+   ],
+   "slides": [
+    "artes/2026-12-21-reels-da-escova/01.jpg"
+   ],
+   "capa": "artes/2026-12-21-reels-da-escova/capa.jpg"
+  },
+  {
+   "id": "2026-12-19-sephora",
+   "data": "2026-12-19",
+   "titulo": "A sacolinha listrada (Sephora)",
+   "tipo": "carrossel",
+   "quem": "mari",
+   "status": "ajustado",
+   "versao": 2,
+   "legenda": "",
+   "historico": [
+    {
+     "versao": 1,
+     "quando": "18/12, 19h09",
+     "quem": "Amanda",
+     "texto": "Carrossel com a mesma foto do namorado e uma frase por slide."
+    },
+    {
+     "versao": 1,
+     "quando": "18/12, 20h22",
+     "quem": "Amanda",
+     "texto": "Gostei, mas a frase centralizada, mais esticada e mais para cima. O slide do meio termina em \"Eu ensino ele a gostar.\" Mais 5 frases novas."
+    },
+    {
+     "versao": 2,
+     "quando": "18/12, noite",
+     "quem": "Mari",
+     "texto": "Frases centralizadas, linhas mais largas e mais altas, 8 slides, sem tarja."
+    }
+   ],
+   "slides": [
+    "artes/2026-12-19-sephora/01.jpg",
+    "artes/2026-12-19-sephora/02.jpg",
+    "artes/2026-12-19-sephora/03.jpg",
+    "artes/2026-12-19-sephora/04.jpg",
+    "artes/2026-12-19-sephora/05.jpg",
+    "artes/2026-12-19-sephora/06.jpg",
+    "artes/2026-12-19-sephora/07.jpg",
+    "artes/2026-12-19-sephora/08.jpg"
+   ],
+   "capa": "artes/2026-12-19-sephora/capa.jpg"
+  }
+ ],
+ "standby": [
+  {
+   "id": "standby-sandalia-chanel",
+   "titulo": "Meme da sandália descalça da Chanel",
+   "tipo": "meme",
+   "quem": "mari",
+   "status": "planejado",
+   "versao": 1,
+   "legenda": "",
+   "nota": "Pronto, mas fora do feed por enquanto. Você pode puxar para uma data.",
+   "historico": [
+    {
+     "versao": 1,
+     "quando": "18/12",
+     "quem": "Amanda",
+     "texto": "Ideia: o meme da sandália descalça da Chanel \"dá pra fazer a passarinha\"."
+    },
+    {
+     "versao": 1,
+     "quando": "19/12, manhã",
+     "quem": "Mari",
+     "texto": "Feito com a passarinha no tapete vermelho. Fica em stand-by."
+    }
+   ],
+   "slides": [
+    "artes/standby-sandalia-chanel/01.jpg"
+   ],
+   "capa": "artes/standby-sandalia-chanel/capa.jpg"
+  }
+ ],
+ "no_ar": [
+  {
+   "link": "https://www.instagram.com/p/DY7VVBRCayg/",
+   "tipo": "foto",
+   "fixado": true,
+   "capa": "artes/no-ar/01.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DZYSxVGB5MX/",
+   "tipo": "reels",
+   "fixado": true,
+   "capa": "artes/no-ar/02.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhGfOCRMbe_/",
+   "tipo": "reels",
+   "fixado": false,
+   "capa": "artes/no-ar/03.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhA4sdeR7xN/",
+   "tipo": "reels",
+   "fixado": false,
+   "capa": "artes/no-ar/04.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/p/DhDc0ftoMVe/",
+   "tipo": "carrossel",
+   "fixado": false,
+   "capa": "artes/no-ar/05.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/reel/Dg8dfJ-zngm/",
+   "tipo": "reels",
+   "fixado": false,
+   "capa": "artes/no-ar/06.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/p/Dg0eymSsoty/",
+   "tipo": "foto",
+   "fixado": false,
+   "capa": "artes/no-ar/07.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/reel/Df-1wsPMLNe/",
+   "tipo": "reels",
+   "fixado": false,
+   "capa": "artes/no-ar/08.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DgDPFlcs-PD/",
+   "tipo": "reels",
+   "fixado": false,
+   "capa": "artes/no-ar/09.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/p/DgdlcKps6rV/",
+   "tipo": "foto",
+   "fixado": false,
+   "capa": "artes/no-ar/10.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/reel/Dfzk7L4MJXF/",
+   "tipo": "reels",
+   "fixado": false,
+   "capa": "artes/no-ar/11.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/p/DgNVKyxoS2O/",
+   "tipo": "carrossel",
+   "fixado": false,
+   "capa": "artes/no-ar/12.jpg"
+  }
+ ]
+}

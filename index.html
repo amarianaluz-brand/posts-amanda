@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#ffffff">
+<title>Posts da Amanda</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<div id="app">
+  <header class="topo">
+    <span class="usuario" id="usuario"></span>
+    <span class="selo">prévia do feed · StudioLuz</span>
+  </header>
+
+  <section class="perfil">
+    <img class="avatar" id="avatar" alt="Foto do perfil">
+    <div class="numeros">
+      <div><b id="n-posts"></b><span>posts</span></div>
+      <div><b id="n-seguidores"></b><span>seguidores</span></div>
+      <div><b id="n-seguindo"></b><span>seguindo</span></div>
+    </div>
+  </section>
+  <section class="bio">
+    <b id="nome"></b>
+    <span class="categoria" id="categoria"></span>
+    <div id="bio"></div>
+    <span class="link" id="link"></span>
+  </section>
+  <section class="destaques" id="destaques"></section>
+
+  <nav class="abas" role="tablist">
+    <button role="tab" data-aba="feed" class="ativa" aria-selected="true">Feed</button>
+    <button role="tab" data-aba="aprovar" aria-selected="false">Para aprovar <i id="conta-aprovar"></i></button>
+    <button role="tab" data-aba="standby" aria-selected="false">Stand-by <i id="conta-standby"></i></button>
+  </nav>
+
+  <p class="legenda-status" id="legenda-status"></p>
+  <main class="grade" id="grade"></main>
+  <footer class="rodape" id="rodape"></footer>
+</div>
+
+<div class="folha" id="folha" hidden>
+  <div class="folha-topo">
+    <button class="voltar" id="voltar" aria-label="Voltar ao feed">‹</button>
+    <div class="folha-titulo"><b id="p-titulo"></b><span id="p-sub"></span></div>
+  </div>
+  <div class="folha-corpo" id="folha-corpo"></div>
+</div>
+
+<div class="aviso" id="aviso" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

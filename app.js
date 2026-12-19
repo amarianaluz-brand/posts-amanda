@@ -1,0 +1,243 @@
+/* posts-amanda · Fase 1: feed, carrossel e histórico.
+   Aprovar e pedir ajuste já funcionam, mas ficam guardados só neste aparelho (localStorage).
+   O envio para a planilha (Apps Script) entra na Fase 2: basta preencher ENVIO_URL. */
+const ENVIO_URL = '';
+const CHAVE = 'posts-amanda-v1';
+const NOMES = { planejado: 'planejado', ajuste_pedido: 'ajuste pedido', ajustado: 'ajustado', aprovado: 'aprovado', no_ar: 'no ar' };
+const QUEM = { mari: 'Mari', amanda: 'reels Amanda' };
+const ICONES = {
+  carrossel: 'M19 3H9a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM5 7H4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2h11a1 1 0 0 0 1-1v-1H7a2 2 0 0 1-2-2V7Z',
+  reels: 'M4 3h16a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm6 6.2v6.6a.5.5 0 0 0 .76.43l5.4-3.3a.5.5 0 0 0 0-.86l-5.4-3.3a.5.5 0 0 0-.76.43Z'
+};
+let D = null, aba = 'feed', aberto = null, gravacao = null;
+
+const $ = (s) => document.querySelector(s);
+function el(tag, attrs = {}, ...filhos) {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === false || v == null) continue;
+    if (k === 'class') e.className = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else e.setAttribute(k, v === true ? '' : v);
+  }
+  for (const f of filhos.flat()) if (f != null && f !== false) e.append(f);
+  return e;
+}
+function svg(tipo) {
+  if (!ICONES[tipo]) return null;
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  s.setAttribute('viewBox', '0 0 24 24'); s.setAttribute('class', 'icone');
+  const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  p.setAttribute('d', ICONES[tipo]); s.append(p); return s;
+}
+const dataCurta = (iso) => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '';
+const agora = () => new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+
+/* ---------- estado local ---------- */
+function ler() { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } }
+function gravar(acao) {
+  const lista = ler(); lista.push(acao);
+  try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch { /* sem armazenamento: segue só na tela */ }
+  if (ENVIO_URL) fetch(ENVIO_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(acao) }).catch(() => {});
+}
+const acoesDe = (id) => ler().filter((a) => a.id === id);
+function statusDe(p) {
+  const ult = acoesDe(p.id).filter((a) => a.tipo === 'aprovar' || a.tipo === 'ajuste').pop();
+  if (!ult) return p.status;
+  return ult.tipo === 'aprovar' ? 'aprovado' : 'ajuste_pedido';
+}
+function avisar(txt) {
+  const a = $('#aviso'); a.textContent = txt; a.hidden = false;
+  clearTimeout(avisar.t); avisar.t = setTimeout(() => (a.hidden = true), 3200);
+}
+
+/* ---------- perfil e grade ---------- */
+function montarPerfil() {
+  const p = D.perfil;
+  $('#usuario').textContent = p.usuario; $('#avatar').src = p.avatar;
+  $('#n-posts').textContent = p.posts; $('#n-seguidores').textContent = p.seguidores; $('#n-seguindo').textContent = p.seguindo;
+  $('#nome').textContent = p.nome; $('#categoria').textContent = p.categoria; $('#link').textContent = p.link;
+  $('#bio').replaceChildren(...p.bio.map((l) => el('div', {}, l)));
+  $('#destaques').replaceChildren(...p.destaques.map((d) => el('div', { class: 'destaque' }, el('img', { src: d.img, alt: '' }), el('span', {}, d.nome))));
+}
+function quadroPost(p) {
+  const st = statusDe(p);
+  const rotulo = (p.data ? dataCurta(p.data) + ' ' : '') + (p.tipo === 'reels' && p.quem === 'mari' ? 'reels Mari' : QUEM[p.quem]);
+  return el('button', { class: 'quadro', onclick: () => abrir(p.id), 'aria-label': p.titulo + ', ' + NOMES[st] },
+    el('img', { src: p.capa, alt: '', loading: 'lazy' }),
+    p.previa && el('span', { class: 'tarja-previa' }, 'prévia'),
+    svg(p.tipo),
+    el('span', { class: 'tarja' }, el('i', { class: 'ponto s-' + st }), rotulo));
+}
+function quadroNoAr(n) {
+  return el('a', { class: 'quadro no-ar', href: n.link, target: '_blank', rel: 'noopener' },
+    el('img', { src: n.capa, alt: 'Post no ar no Instagram', loading: 'lazy' }),
+    el('span', { class: 'tarja' }, el('i', { class: 'ponto s-no_ar' }), n.fixado ? 'fixado' : 'no ar'));
+}
+function pendentes() { return D.posts.filter((p) => p.quem === 'mari' && statusDe(p) !== 'aprovado').slice().reverse(); }
+function montarGrade() {
+  const g = $('#grade'); let itens = [], legenda = true;
+  if (aba === 'feed') {
+    itens = [...D.no_ar.filter((n) => n.fixado).map(quadroNoAr), ...D.posts.map(quadroPost), ...D.no_ar.filter((n) => !n.fixado).map(quadroNoAr)];
+  } else if (aba === 'aprovar') {
+    itens = pendentes().map(quadroPost);
+    if (!itens.length) itens = [el('p', { class: 'vazio' }, 'Tudo aprovado por aqui. 🧡')];
+  } else {
+    itens = D.standby.map(quadroPost); legenda = false;
+    if (!itens.length) itens = [el('p', { class: 'vazio' }, 'Nenhum post em stand-by.')];
+  }
+  g.replaceChildren(...itens);
+  $('#legenda-status').replaceChildren(...(legenda ? Object.keys(NOMES).map((k) => el('span', {}, el('i', { class: 'ponto s-' + k }), NOMES[k])) : [el('span', {}, 'Posts prontos, fora do feed por enquanto. Abra um para puxar para uma data.')]));
+  $('#conta-aprovar').textContent = pendentes().length || '';
+  $('#conta-standby').textContent = D.standby.length || '';
+  document.querySelectorAll('.abas button').forEach((b) => { const on = b.dataset.aba === aba; b.classList.toggle('ativa', on); b.setAttribute('aria-selected', on); });
+  $('#rodape').textContent = 'Atualizado em ' + dataCurta(D.atualizado) + '. Toque num post para ver, aprovar ou pedir ajuste.';
+}
+
+/* ---------- folha do post ---------- */
+const achar = (id) => [...D.posts, ...D.standby].find((p) => p.id === id);
+function abrir(id, empurrar = true) {
+  const p = achar(id); if (!p) return;
+  aberto = p; pararGravacao(true);
+  $('#p-titulo').textContent = p.titulo;
+  $('#p-sub').textContent = [p.data && dataCurta(p.data), p.tipo, p.slides.length > 1 && p.slides.length + ' slides'].filter(Boolean).join(' · ');
+  desenhar();
+  $('#folha').hidden = false; $('#folha').scrollTop = 0; document.body.style.overflow = 'hidden';
+  if (empurrar) history.pushState({ id }, '', '#' + id);
+}
+function fechar() {
+  pararGravacao(true); document.querySelectorAll('#folha video').forEach((v) => v.pause());
+  aberto = null; $('#folha').hidden = true; document.body.style.overflow = ''; montarGrade();
+}
+function carrossel(p) {
+  const midias = p.video ? [el('video', { src: p.video, poster: p.capa, controls: true, playsinline: true, preload: 'none' })]
+    : p.slides.map((s, i) => el('img', { src: s, alt: 'Slide ' + (i + 1), loading: i ? 'lazy' : 'eager' }));
+  const trilho = el('div', { class: 'trilho' }, midias);
+  const n = midias.length, contador = el('span', { class: 'contador' }, '1/' + n);
+  const pontos = el('div', { class: 'pontos' }, midias.map((_, i) => el('i', { class: i ? '' : 'atual' })));
+  const ir = (d) => trilho.scrollBy({ left: d * trilho.clientWidth, behavior: 'smooth' });
+  trilho.addEventListener('scroll', () => {
+    const i = Math.round(trilho.scrollLeft / trilho.clientWidth);
+    if (i === trilho.atual) return; trilho.atual = i;
+    contador.textContent = i + 1 + '/' + n; [...pontos.children].forEach((x, k) => x.classList.toggle('atual', k === i));
+    const sel = $('#f-slide'); if (sel) sel.value = String(i + 1);
+  }, { passive: true });
+  trilho.atual = 0; carrossel.trilho = trilho;
+  if (n === 1) return [el('div', { class: 'carrossel' }, trilho)];
+  return [el('div', { class: 'carrossel' }, trilho, contador,
+    el('button', { class: 'seta esq', 'aria-label': 'Slide anterior', onclick: () => ir(-1) }, '‹'),
+    el('button', { class: 'seta dir', 'aria-label': 'Próximo slide', onclick: () => ir(1) }, '›')), pontos];
+}
+function desenhar() {
+  const p = aberto, st = statusDe(p), minhas = acoesDe(p.id);
+  const doCliente = p.quem === 'amanda';
+  const escolhida = minhas.filter((a) => a.tipo === 'opcao').pop();
+  const corpo = [...carrossel(p)];
+
+  corpo.push(el('div', { class: 'bloco' },
+    el('div', { class: 'estado' },
+      el('span', { class: 'pilula' }, el('i', { class: 'ponto s-' + st }), NOMES[st]),
+      el('span', { class: 'pilula' }, 'versão ' + p.versao),
+      el('span', { class: 'pilula' }, p.quem === 'mari' ? 'feito pela Mari' : 'você grava e posta')),
+    p.nota && el('div', { class: 'nota' }, p.nota),
+    !doCliente && el('div', { class: 'acoes' },
+      el('button', { class: 'botao primario', disabled: st === 'aprovado', onclick: aprovar }, st === 'aprovado' ? 'Aprovado ✓' : 'Aprovar versão ' + p.versao),
+      el('button', { class: 'botao', onclick: () => alternarForm(true) }, 'Pedir ajuste')),
+    doCliente && el('div', { class: 'acoes' }, el('button', { class: 'botao', onclick: () => alternarForm(true) }, 'Deixar um recado')),
+    !p.data && el('div', { class: 'acoes' }, el('button', { class: 'botao azul', onclick: puxar }, 'Puxar para uma data'))));
+
+  if (p.opcoes) corpo.push(el('div', { class: 'bloco' }, el('h3', {}, p.opcoes.pergunta),
+    el('div', { class: 'opcoes' }, p.opcoes.itens.map((o) => el('button', { class: 'opcao' + (escolhida && escolhida.texto === o.rotulo ? ' escolhida' : ''), onclick: () => escolher(o.rotulo) },
+      el('img', { src: o.img, alt: o.rotulo }), el('span', {}, o.rotulo + (escolhida && escolhida.texto === o.rotulo ? ' ✓' : '')))))));
+
+  corpo.push(el('div', { class: 'bloco form', id: 'form', hidden: true },
+    el('h3', {}, doCliente ? 'Recado para a Mari' : 'Pedir ajuste'),
+    p.slides.length > 1 && !p.video && el('label', { for: 'f-slide' }, 'Em qual slide?'),
+    p.slides.length > 1 && !p.video && el('select', { id: 'f-slide' }, el('option', { value: '' }, 'O post inteiro'), p.slides.map((_, i) => el('option', { value: i + 1 }, 'Slide ' + (i + 1)))),
+    el('label', {}, 'Fale (áudio)'),
+    el('div', { class: 'gravador' }, el('button', { class: 'gravar', id: 'gravar', onclick: alternarGravacao }, '🎙 Gravar áudio'), el('span', { id: 'tempo', class: 'dica' })),
+    el('label', { for: 'f-texto' }, 'Ou escreva'),
+    el('textarea', { id: 'f-texto', placeholder: 'O que você quer mudar?' }),
+    el('label', { for: 'f-ref' }, 'Link de um post de referência (opcional)'),
+    el('input', { id: 'f-ref', type: 'url', inputmode: 'url', placeholder: 'https://www.instagram.com/p/...' }),
+    !doCliente && el('label', { for: 'f-fundo' }, 'Trocar a foto de fundo: cole o link (opcional)'),
+    !doCliente && el('input', { id: 'f-fundo', type: 'url', inputmode: 'url', placeholder: 'Link da foto ou do álbum' }),
+    el('div', { class: 'acoes' }, el('button', { class: 'botao', onclick: () => alternarForm(false) }, 'Cancelar'), el('button', { class: 'botao azul', onclick: enviarAjuste }, 'Enviar')),
+    !ENVIO_URL && el('p', { class: 'dica' }, 'Versão de teste: por enquanto o pedido fica guardado só neste aparelho.')));
+
+  corpo.push(el('div', { class: 'bloco' }, el('h3', {}, 'Legenda'),
+    el('div', { class: 'legenda-post' + (p.legenda ? '' : ' vazia') }, p.legenda || (doCliente ? 'A legenda é sua.' : 'Legenda ainda a definir.'))));
+
+  const linhas = [...(p.historico || []).map((h) => ({ ...h, classe: h.quem === 'Amanda' ? 'amanda' : '' })),
+    ...minhas.map((a) => ({ versao: a.versao, quando: a.quando, quem: 'Amanda', classe: 'amanda', pendente: !ENVIO_URL, texto: textoDa(a) }))];
+  corpo.push(el('div', { class: 'bloco' }, el('h3', {}, 'Histórico deste post'),
+    linhas.length ? el('ul', { class: 'historico' }, linhas.map((h) => el('li', { class: h.classe },
+      el('div', { class: 'cab' }, el('b', {}, h.quem), ' · ' + h.quando + ' · v' + h.versao, h.pendente && el('span', { class: 'pendente' }, 'só neste aparelho')),
+      el('div', {}, h.texto)))) : el('div', { class: 'dica' }, 'Ainda sem pedidos.')));
+
+  $('#folha-corpo').replaceChildren(...corpo.filter(Boolean));
+}
+function textoDa(a) {
+  if (a.tipo === 'aprovar') return 'Aprovou a versão ' + a.versao + '.';
+  if (a.tipo === 'opcao') return 'Escolheu: ' + a.texto + '.';
+  if (a.tipo === 'puxar') return 'Puxou do stand-by para ' + a.texto + '.';
+  return [a.slide && 'Slide ' + a.slide + ':', a.texto, a.audio && '🎙 áudio de ' + a.audio + ' s', a.ref && 'Referência: ' + a.ref, a.fundo && 'Foto de fundo: ' + a.fundo].filter(Boolean).join(' ');
+}
+const base = (tipo, extra = {}) => ({ id: aberto.id, tipo, versao: aberto.versao, quando: agora(), ...extra });
+function aprovar() { gravar(base('aprovar')); desenhar(); avisar('Versão ' + aberto.versao + ' aprovada.'); }
+function escolher(rotulo) { gravar(base('opcao', { texto: rotulo })); desenhar(); avisar(rotulo + ' escolhida.'); }
+function puxar() {
+  const d = prompt('Para qual data? (dia/mês)'); if (!d || !d.trim()) return;
+  gravar(base('puxar', { texto: d.trim() })); desenhar(); avisar('Pedido anotado: ' + d.trim() + '.');
+}
+function alternarForm(mostrar) {
+  const f = $('#form'); f.hidden = !mostrar;
+  if (mostrar) { const s = $('#f-slide'); if (s && carrossel.trilho.atual) s.value = String(carrossel.trilho.atual + 1); f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  else pararGravacao(true);
+}
+function enviarAjuste() {
+  const v = (id) => ($(id) ? $(id).value.trim() : '');
+  const acao = base('ajuste', { slide: v('#f-slide'), texto: v('#f-texto'), ref: v('#f-ref'), fundo: v('#f-fundo'), audio: gravacao && gravacao.pronto ? gravacao.segundos : 0 });
+  if (!acao.texto && !acao.audio && !acao.ref && !acao.fundo) return avisar('Escreva, grave um áudio ou cole um link.');
+  gravar(acao); pararGravacao(true); desenhar(); avisar('Pedido anotado.');
+}
+
+/* ---------- áudio ---------- */
+async function alternarGravacao() {
+  if (gravacao && gravacao.rec && gravacao.rec.state === 'recording') return pararGravacao(false);
+  if (!navigator.mediaDevices || !window.MediaRecorder) return avisar('Este navegador não grava áudio. Escreva o pedido.');
+  let fluxo;
+  try { fluxo = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch { return avisar('Preciso da permissão do microfone para gravar.'); }
+  const rec = new MediaRecorder(fluxo), partes = [], inicio = Date.now();
+  const g = gravacao = { rec, fluxo, pronto: false, segundos: 0 };
+  rec.ondataavailable = (e) => partes.push(e.data);
+  rec.onstop = () => {
+    fluxo.getTracks().forEach((t) => t.stop()); clearInterval(g.relogio);
+    if (g.descartar) return;
+    g.blob = new Blob(partes, { type: rec.mimeType }); g.pronto = true;
+    g.segundos = Math.max(1, Math.round((Date.now() - inicio) / 1000));
+    const b = $('#gravar'); if (!b) return;
+    b.classList.remove('gravando'); b.textContent = '🎙 Gravar de novo'; $('#tempo').textContent = '';
+    const antigo = b.parentNode.querySelector('audio'); if (antigo) antigo.remove();
+    b.parentNode.append(el('audio', { controls: true, src: URL.createObjectURL(g.blob) }));
+  };
+  rec.start();
+  $('#gravar').classList.add('gravando'); $('#gravar').textContent = '■ Parar';
+  g.relogio = setInterval(() => { const t = $('#tempo'); if (t) t.textContent = Math.round((Date.now() - inicio) / 1000) + ' s'; }, 500);
+}
+function pararGravacao(descartar) {
+  if (!gravacao) return;
+  gravacao.descartar = descartar;
+  if (gravacao.rec && gravacao.rec.state === 'recording') gravacao.rec.stop();
+  if (descartar) gravacao = null;
+}
+
+/* ---------- início ---------- */
+document.querySelectorAll('.abas button').forEach((b) => b.addEventListener('click', () => { aba = b.dataset.aba; montarGrade(); }));
+$('#voltar').addEventListener('click', () => { if (history.state && history.state.id) history.back(); else { history.replaceState(null, '', location.pathname); fechar(); } });
+window.addEventListener('popstate', () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && achar(id)) abrir(id, false); else fechar(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && aberto) $('#voltar').click(); });
+fetch('posts.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
+  D = d; montarPerfil(); montarGrade();
+  const id = decodeURIComponent(location.hash.slice(1)); if (id && achar(id)) abrir(id, false);
+}).catch(() => { $('#grade').replaceChildren(el('p', { class: 'vazio' }, 'Não consegui carregar os posts. Atualize a página.')); });
