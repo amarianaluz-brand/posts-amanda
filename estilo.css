@@ -38,7 +38,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .legenda-status:empty { display: none; }
 .ponto { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: 1px; background: var(--planejado); }
 .s-ajuste_pedido { background: var(--ajuste_pedido); } .s-ajustado { background: var(--ajustado); }
-.s-aprovado { background: var(--aprovado); } .s-no_ar { background: var(--no_ar); }
+.s-standby { background: #c9a227; } .s-aprovado { background: var(--aprovado); } .s-no_ar { background: var(--no_ar); }
 
 .grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
 .quadro { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: var(--cinza); padding: 0; display: block; width: 100%; }

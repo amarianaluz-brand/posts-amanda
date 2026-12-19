@@ -3,7 +3,7 @@
    O envio para a planilha (Apps Script) entra na Fase 2: basta preencher ENVIO_URL. */
 const ENVIO_URL = '';
 const CHAVE = 'posts-amanda-v1';
-const NOMES = { planejado: 'planejado', ajuste_pedido: 'ajuste pedido', ajustado: 'ajustado', aprovado: 'aprovado', no_ar: 'no ar' };
+const NOMES = { planejado: 'planejado', standby: 'stand-by', ajuste_pedido: 'ajuste pedido', ajustado: 'ajustado', aprovado: 'aprovado', no_ar: 'no ar' };
 const QUEM = { mari: 'Mari', amanda: 'reels Amanda' };
 const ICONES = {
   carrossel: 'M19 3H9a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM5 7H4a1 1 0 0 0-1 1v11a2 2 0 0 0 2 2h11a1 1 0 0 0 1-1v-1H7a2 2 0 0 1-2-2V7Z',
@@ -48,14 +48,45 @@ function quadroDoVideo(v) {
 const agora = () => new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', '');
 
 /* ---------- estado local ---------- */
-function ler() { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } }
-function gravar(acao) {
-  const lista = ler(); lista.push(acao);
+let remotas = [];
+function lerLocal() { try { return JSON.parse(localStorage.getItem(CHAVE)) || []; } catch { return []; } }
+function ler() {
+  const vistos = new Set(remotas.map((a) => a.uid));
+  return [...remotas, ...lerLocal().filter((a) => !vistos.has(a.uid)).map((a) => ({ ...a, local: true }))];
+}
+function arquivoB64(blob) {
+  return new Promise((ok) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = () => ok(''); r.readAsDataURL(blob); });
+}
+async function gravar(acao, extra = {}) {
+  acao.uid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  const lista = lerLocal(); lista.push(acao);
   try { localStorage.setItem(CHAVE, JSON.stringify(lista)); } catch { /* sem armazenamento: segue só na tela */ }
-  if (ENVIO_URL) fetch(ENVIO_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(acao) }).catch(() => {});
+  if (!ENVIO_URL) return;
+  const corpo = { ...acao, ...extra };
+  if (extra.audioBlob) { corpo.audioB64 = await arquivoB64(extra.audioBlob); corpo.audioMime = extra.audioBlob.type; delete corpo.audioBlob; }
+  fetch(ENVIO_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(corpo) }).then(() => setTimeout(carregarRemotas, 2500)).catch(() => {});
+}
+function carregarRemotas() {
+  if (!ENVIO_URL) return Promise.resolve();
+  return fetch(ENVIO_URL + '?acoes=1', { cache: 'no-store' }).then((r) => r.json()).then((j) => {
+    remotas = j.acoes || []; if (D) { montarGrade(); if (aberto) desenhar(); }
+  }).catch(() => {});
 }
 const acoesDe = (id) => ler().filter((a) => a.id === id);
+/* onde o post está e em que data, considerando os pedidos de stand-by e de nova data */
+const ehDeFeed = (p) => D.posts.includes(p);
+function agendaDe(p) { return acoesDe(p.id).filter((a) => ['standby', 'data', 'puxar', 'feed'].includes(a.tipo)).pop(); }
+function lugarDe(p) {
+  const ag = agendaDe(p);
+  if (!ag) return ehDeFeed(p) ? 'feed' : 'standby';
+  if (ag.tipo === 'standby') return 'standby';
+  if (ag.tipo === 'feed') return 'feed';
+  return 'feed';
+}
+function dataDe(p) { const ag = agendaDe(p); return ag && (ag.tipo === 'data' || ag.tipo === 'puxar') ? ag.dataIso : p.data; }
+const todos = () => [...D.posts, ...D.standby];
 function statusDe(p) {
+  const ag = agendaDe(p); if (ag && ag.tipo === 'standby') return 'standby';
   const ult = acoesDe(p.id).filter((a) => a.tipo === 'aprovar' || a.tipo === 'ajuste').pop();
   if (!ult) return p.status;
   return ult.tipo === 'aprovar' ? 'aprovado' : 'ajuste_pedido';
@@ -76,7 +107,8 @@ function montarPerfil() {
 }
 function quadroPost(p) {
   const st = statusDe(p);
-  const rotulo = (p.data ? dataCurta(p.data) + ' ' : '') + (p.tipo === 'reels' && p.quem === 'mari' ? 'reels Mari' : QUEM[p.quem]);
+  const ag = agendaDe(p), mudou = ag && (ag.tipo === 'data' || ag.tipo === 'puxar');
+  const rotulo = (dataDe(p) ? (mudou ? '→ ' : '') + dataCurta(dataDe(p)) + ' ' : '') + (p.tipo === 'reels' && p.quem === 'mari' ? 'reels Mari' : QUEM[p.quem]);
   const aqui = p.link ? { class: 'quadro', href: p.link, target: '_blank', rel: 'noopener' } : { class: 'quadro', onclick: () => abrir(p.id) };
   return el(p.link ? 'a' : 'button', { ...aqui, 'aria-label': p.titulo + ', ' + NOMES[st] },
     el('img', { src: p.capa, alt: '', loading: 'lazy' }),
@@ -89,33 +121,33 @@ function quadroNoAr(n) {
     el('img', { src: n.capa, alt: 'Post no ar no Instagram', loading: 'lazy' }),
     el('span', { class: 'tarja' }, el('i', { class: 'ponto s-no_ar' }), n.fixado ? 'fixado' : 'no ar'));
 }
-function pendentes() { return D.posts.filter((p) => p.quem === 'mari' && statusDe(p) !== 'aprovado').slice().reverse(); }
+function pendentes() { return todos().filter((p) => lugarDe(p) === 'feed' && p.quem === 'mari' && statusDe(p) !== 'aprovado').sort((x, y) => (dataDe(x) || '').localeCompare(dataDe(y) || '')); }
 function montarGrade() {
   const g = $('#grade'); let itens = [], legenda = true;
   if (aba === 'feed') {
-    itens = [...D.no_ar.filter((n) => n.fixado).map(quadroNoAr), ...D.posts.map(quadroPost), ...D.no_ar.filter((n) => !n.fixado).map(quadroNoAr)];
+    itens = [...D.no_ar.filter((n) => n.fixado).map(quadroNoAr), ...todos().filter((p) => lugarDe(p) === 'feed' && dataDe(p)).sort((x, y) => dataDe(y).localeCompare(dataDe(x))).map(quadroPost), ...D.no_ar.filter((n) => !n.fixado).map(quadroNoAr)];
   } else if (aba === 'aprovar') {
     itens = pendentes().map(quadroPost);
     if (!itens.length) itens = [el('p', { class: 'vazio' }, 'Tudo aprovado por aqui. 🧡')];
   } else {
-    itens = D.standby.map(quadroPost); legenda = false;
+    itens = todos().filter((p) => lugarDe(p) === 'standby').map(quadroPost); legenda = false;
     if (!itens.length) itens = [el('p', { class: 'vazio' }, 'Nenhum post em stand-by.')];
   }
   g.replaceChildren(...itens);
-  $('#legenda-status').replaceChildren(...(legenda ? Object.keys(NOMES).map((k) => el('span', {}, el('i', { class: 'ponto s-' + k }), NOMES[k])) : [el('span', {}, 'Posts prontos, fora do feed por enquanto. Abra um para puxar para uma data.')]));
+  $('#legenda-status').replaceChildren(...(legenda ? Object.keys(NOMES).map((k) => el('span', {}, el('i', { class: 'ponto s-' + k }), NOMES[k])) : [el('span', {}, 'Posts guardados, fora do feed por enquanto. Abra um para puxar para uma data.')]));
   $('#conta-aprovar').textContent = pendentes().length || '';
-  $('#conta-standby').textContent = D.standby.length || '';
+  $('#conta-standby').textContent = todos().filter((p) => lugarDe(p) === 'standby').length || '';
   document.querySelectorAll('.abas button').forEach((b) => { const on = b.dataset.aba === aba; b.classList.toggle('ativa', on); b.setAttribute('aria-selected', on); });
   $('#rodape').textContent = 'Atualizado em ' + dataCurta(D.atualizado) + '. Toque num post para ver, aprovar ou pedir ajuste.';
 }
 
 /* ---------- folha do post ---------- */
-const achar = (id) => [...D.posts, ...D.standby].find((p) => p.id === id);
+const achar = (id) => todos().find((p) => p.id === id);
 function abrir(id, empurrar = true) {
   const p = achar(id); if (!p) return;
   aberto = p; alternarForm.quadro = ''; pararGravacao(true);
   $('#p-titulo').textContent = p.titulo;
-  $('#p-sub').textContent = [p.data && dataCurta(p.data), p.tipo, p.slides.length > 1 && p.slides.length + ' slides'].filter(Boolean).join(' · ');
+  $('#p-sub').textContent = [dataDe(p) && dataCurta(dataDe(p)), p.tipo, p.slides.length > 1 && p.slides.length + ' slides'].filter(Boolean).join(' · ');
   desenhar();
   $('#folha').hidden = false; $('#folha').scrollTop = 0; document.body.style.overflow = 'hidden';
   if (empurrar) history.pushState({ id }, '', '#' + id);
@@ -162,7 +194,14 @@ function desenhar() {
     p.drive && el('div', { class: 'acoes' }, el('a', { class: 'botao', href: p.drive, target: '_blank', rel: 'noopener' }, 'Ver / baixar o original (Drive)')),
     p.video && el('p', { class: 'dica' }, 'Para pedir ajuste num ponto do vídeo: pause nele e toque em "Pedir ajuste neste momento". Este vídeo é uma versão leve, só para aprovar.'),
     doCliente && el('div', { class: 'acoes' }, el('button', { class: 'botao', onclick: () => alternarForm(true) }, 'Deixar um recado')),
-    !p.data && el('div', { class: 'acoes' }, el('button', { class: 'botao azul', onclick: puxar }, 'Puxar para uma data'))));
+    ''));
+  const noStandby = lugarDe(p) === 'standby', ag = agendaDe(p);
+  corpo.push(el('div', { class: 'bloco' }, el('h3', {}, 'Data e stand-by'),
+    el('p', { class: 'dica' }, noStandby ? 'Este post está guardado em stand-by. Escolha uma data para ele voltar ao feed.' : 'Quer que este post fique guardado ou saia em outro dia? Peça aqui, a Mari confirma.'),
+    el('div', { class: 'gravador' }, el('input', { id: 'f-data', type: 'date', min: '2026-12-19', value: dataDe(p) || '' }),
+      el('button', { class: 'botao azul', onclick: () => mudarData(noStandby ? 'puxar' : 'data') }, noStandby ? 'Puxar para esta data' : 'Postar nesta data')),
+    !noStandby && el('div', { class: 'acoes' }, el('button', { class: 'botao', onclick: pedirStandby }, 'Deixar em stand-by')),
+    ag && ag.tipo === 'standby' && ehDeFeed(p) && el('div', { class: 'acoes' }, el('button', { class: 'botao', onclick: voltarFeed }, 'Voltar ao feed na data original ('+ dataCurta(p.data) +')'))));
 
   if (p.opcoes) corpo.push(el('div', { class: 'bloco' }, el('h3', {}, p.opcoes.pergunta),
     el('div', { class: 'opcoes' }, p.opcoes.itens.map((o) => el('button', { class: 'opcao' + (escolhida && escolhida.texto === o.rotulo ? ' escolhida' : ''), onclick: () => escolher(o.rotulo) },
@@ -191,7 +230,7 @@ function desenhar() {
     el('div', { class: 'legenda-post' + (p.legenda ? '' : ' vazia') }, p.legenda || (doCliente ? 'A legenda é sua.' : 'Legenda ainda a definir.'))));
 
   const linhas = [...(p.historico || []).map((h) => ({ ...h, classe: h.quem === 'Amanda' ? 'amanda' : '' })),
-    ...minhas.map((a) => ({ versao: a.versao, quando: a.quando, quem: 'Amanda', classe: 'amanda', pendente: !ENVIO_URL, texto: textoDa(a), momento: a.momento, quadro: a.quadro }))];
+    ...minhas.map((a) => ({ versao: a.versao, quando: a.quando, quem: 'Amanda', classe: 'amanda', pendente: !!a.local, texto: textoDa(a), momento: a.momento, quadro: a.quadro }))];
   corpo.push(el('div', { class: 'bloco' }, el('h3', {}, 'Histórico deste post'),
     linhas.length ? el('ul', { class: 'historico' }, linhas.map((h) => el('li', { class: h.classe },
       el('div', { class: 'cab' }, el('b', {}, h.quem), ' · ' + h.quando + ' · v' + h.versao, h.pendente && el('span', { class: 'pendente' }, 'só neste aparelho')),
@@ -204,16 +243,21 @@ function desenhar() {
 function textoDa(a) {
   if (a.tipo === 'aprovar') return 'Aprovou a versão ' + a.versao + '.';
   if (a.tipo === 'opcao') return 'Escolheu: ' + a.texto + '.';
-  if (a.tipo === 'puxar') return 'Puxou do stand-by para ' + a.texto + '.';
+  if (a.tipo === 'puxar') return 'Pediu para puxar do stand-by para ' + a.texto + '.';
+  if (a.tipo === 'data') return 'Pediu para postar em ' + a.texto + '.';
+  if (a.tipo === 'standby') return 'Pediu para deixar em stand-by.';
+  if (a.tipo === 'feed') return 'Pediu para voltar ao feed.';
   return [a.momento != null && fmtT(a.momento) + ':', a.slide && 'Slide ' + a.slide + ':', a.texto, a.audio && '🎙 áudio de ' + a.audio + ' s', a.ref && 'Referência: ' + a.ref, a.fundo && 'Foto de fundo: ' + a.fundo].filter(Boolean).join(' ');
 }
 const base = (tipo, extra = {}) => ({ id: aberto.id, tipo, versao: aberto.versao, quando: agora(), ...extra });
 function aprovar() { gravar(base('aprovar')); desenhar(); avisar('Versão ' + aberto.versao + ' aprovada.'); }
 function escolher(rotulo) { gravar(base('opcao', { texto: rotulo })); desenhar(); avisar(rotulo + ' escolhida.'); }
-function puxar() {
-  const d = prompt('Para qual data? (dia/mês)'); if (!d || !d.trim()) return;
-  gravar(base('puxar', { texto: d.trim() })); desenhar(); avisar('Pedido anotado: ' + d.trim() + '.');
+function mudarData(tipo) {
+  const iso = $('#f-data').value; if (!iso) return avisar('Escolha uma data.');
+  gravar(base(tipo, { dataIso: iso, texto: dataCurta(iso) })); desenhar(); avisar('Pedido anotado: ' + dataCurta(iso) + '. A Mari confirma.');
 }
+function pedirStandby() { gravar(base('standby')); desenhar(); avisar('Pedido anotado: o post vai para o stand-by.'); }
+function voltarFeed() { gravar(base('feed')); desenhar(); avisar('Pedido anotado: o post volta ao feed.'); }
 function alternarForm(mostrar) {
   const f = $('#form'); f.hidden = !mostrar; if (mostrar) alternarForm.quadro = alternarForm.quadro || '';
   if (mostrar) { const s = $('#f-slide'); if (s && carrossel.trilho.atual) s.value = String(carrossel.trilho.atual + 1); f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
@@ -236,7 +280,8 @@ function enviarAjuste() {
   if (mt && mom == null) return avisar('Escreva o momento assim: 0:07.');
   const acao = base('ajuste', { slide: v('#f-slide'), momento: mom, quadro: mom != null ? (alternarForm.quadro || '') : '', texto: v('#f-texto'), ref: v('#f-ref'), fundo: v('#f-fundo'), audio: gravacao && gravacao.pronto ? gravacao.segundos : 0 });
   if (!acao.texto && !acao.audio && !acao.ref && !acao.fundo) return avisar('Escreva, grave um áudio ou cole um link.');
-  gravar(acao); alternarForm.quadro = ''; pararGravacao(true); desenhar(); avisar('Pedido anotado.');
+  const blob = gravacao && gravacao.pronto ? gravacao.blob : null;
+  gravar(acao, { audioBlob: blob, quadroB64: acao.quadro }); alternarForm.quadro = ''; pararGravacao(true); desenhar(); avisar('Pedido enviado.');
 }
 
 /* ---------- áudio ---------- */
@@ -275,6 +320,6 @@ $('#voltar').addEventListener('click', () => { if (history.state && history.stat
 window.addEventListener('popstate', () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && achar(id)) abrir(id, false); else fechar(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && aberto) $('#voltar').click(); });
 fetch('posts.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
-  D = d; montarPerfil(); montarGrade();
+  D = d; montarPerfil(); montarGrade(); carregarRemotas();
   const id = decodeURIComponent(location.hash.slice(1)); if (id && achar(id)) abrir(id, false);
 }).catch(() => { $('#grade').replaceChildren(el('p', { class: 'vazio' }, 'Não consegui carregar os posts. Atualize a página.')); });
