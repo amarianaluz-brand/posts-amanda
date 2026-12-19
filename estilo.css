@@ -111,3 +111,5 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .pendente { font-size: 11px; background: #fff3bf; padding: 1px 6px; border-radius: 6px; margin-left: 4px; }
 
 .aviso { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: #0f1419; color: #fff; padding: 10px 16px; border-radius: 24px; z-index: 40; font-size: 13px; max-width: 90vw; text-align: center; }
+.botao { text-decoration: none; color: inherit; display: block; }
+.botao.primario, .botao.azul { color: #fff; }

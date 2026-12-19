@@ -31,6 +31,20 @@ function svg(tipo) {
   p.setAttribute('d', ICONES[tipo]); s.append(p); return s;
 }
 const dataCurta = (iso) => iso ? iso.slice(8, 10) + '/' + iso.slice(5, 7) : '';
+const fmtT = (t) => Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0');
+function lerT(txt) {
+  const m = String(txt).trim().match(/^(?:(\d+):)?(\d+)$/); if (!m) return null;
+  return (m[1] ? +m[1] * 60 : 0) + +m[2];
+}
+function quadroDoVideo(v) {
+  try {
+    if (v.readyState < 2) return '';
+    const c = document.createElement('canvas'), w = 270;
+    c.width = w; c.height = Math.round(w * (v.videoHeight || 16) / (v.videoWidth || 9));
+    c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+    return c.toDataURL('image/jpeg', 0.7);
+  } catch { return ''; }
+}
 const agora = () => new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', '');
 
 /* ---------- estado local ---------- */
@@ -63,7 +77,8 @@ function montarPerfil() {
 function quadroPost(p) {
   const st = statusDe(p);
   const rotulo = (p.data ? dataCurta(p.data) + ' ' : '') + (p.tipo === 'reels' && p.quem === 'mari' ? 'reels Mari' : QUEM[p.quem]);
-  return el('button', { class: 'quadro', onclick: () => abrir(p.id), 'aria-label': p.titulo + ', ' + NOMES[st] },
+  const aqui = p.link ? { class: 'quadro', href: p.link, target: '_blank', rel: 'noopener' } : { class: 'quadro', onclick: () => abrir(p.id) };
+  return el(p.link ? 'a' : 'button', { ...aqui, 'aria-label': p.titulo + ', ' + NOMES[st] },
     el('img', { src: p.capa, alt: '', loading: 'lazy' }),
     p.previa && el('span', { class: 'tarja-previa' }, 'prévia'),
     svg(p.tipo),
@@ -98,7 +113,7 @@ function montarGrade() {
 const achar = (id) => [...D.posts, ...D.standby].find((p) => p.id === id);
 function abrir(id, empurrar = true) {
   const p = achar(id); if (!p) return;
-  aberto = p; pararGravacao(true);
+  aberto = p; alternarForm.quadro = ''; pararGravacao(true);
   $('#p-titulo').textContent = p.titulo;
   $('#p-sub').textContent = [p.data && dataCurta(p.data), p.tipo, p.slides.length > 1 && p.slides.length + ' slides'].filter(Boolean).join(' · ');
   desenhar();
@@ -110,7 +125,7 @@ function fechar() {
   aberto = null; $('#folha').hidden = true; document.body.style.overflow = ''; montarGrade();
 }
 function carrossel(p) {
-  const midias = p.video ? [el('video', { src: p.video, poster: p.capa, controls: true, playsinline: true, preload: 'none' })]
+  const midias = p.video ? [el('video', { src: p.video, poster: p.capa, controls: true, playsinline: true, preload: 'metadata' })]
     : p.slides.map((s, i) => el('img', { src: s, alt: 'Slide ' + (i + 1), loading: i ? 'lazy' : 'eager' }));
   const trilho = el('div', { class: 'trilho' }, midias);
   const n = midias.length, contador = el('span', { class: 'contador' }, '1/' + n);
@@ -122,7 +137,7 @@ function carrossel(p) {
     contador.textContent = i + 1 + '/' + n; [...pontos.children].forEach((x, k) => x.classList.toggle('atual', k === i));
     const sel = $('#f-slide'); if (sel) sel.value = String(i + 1);
   }, { passive: true });
-  trilho.atual = 0; carrossel.trilho = trilho;
+  trilho.atual = 0; carrossel.trilho = trilho; carrossel.video = p.video ? midias[0] : null;
   if (n === 1) return [el('div', { class: 'carrossel' }, trilho)];
   return [el('div', { class: 'carrossel' }, trilho, contador,
     el('button', { class: 'seta esq', 'aria-label': 'Slide anterior', onclick: () => ir(-1) }, '‹'),
@@ -142,7 +157,10 @@ function desenhar() {
     p.nota && el('div', { class: 'nota' }, p.nota),
     !doCliente && el('div', { class: 'acoes' },
       el('button', { class: 'botao primario', disabled: st === 'aprovado', onclick: aprovar }, st === 'aprovado' ? 'Aprovado ✓' : 'Aprovar versão ' + p.versao),
-      el('button', { class: 'botao', onclick: () => alternarForm(true) }, 'Pedir ajuste')),
+      el('button', { class: 'botao', onclick: () => alternarForm(true) }, 'Pedir ajuste'),
+      p.video && el('button', { class: 'botao', onclick: ajusteNoMomento }, '⏸ Pedir ajuste neste momento')),
+    p.drive && el('div', { class: 'acoes' }, el('a', { class: 'botao', href: p.drive, target: '_blank', rel: 'noopener' }, 'Ver / baixar o original (Drive)')),
+    p.video && el('p', { class: 'dica' }, 'Para pedir ajuste num ponto do vídeo: pause nele e toque em "Pedir ajuste neste momento". Este vídeo é uma versão leve, só para aprovar.'),
     doCliente && el('div', { class: 'acoes' }, el('button', { class: 'botao', onclick: () => alternarForm(true) }, 'Deixar um recado')),
     !p.data && el('div', { class: 'acoes' }, el('button', { class: 'botao azul', onclick: puxar }, 'Puxar para uma data'))));
 
@@ -152,6 +170,10 @@ function desenhar() {
 
   corpo.push(el('div', { class: 'bloco form', id: 'form', hidden: true },
     el('h3', {}, doCliente ? 'Recado para a Mari' : 'Pedir ajuste'),
+    p.video && el('label', { for: 'f-momento' }, 'Em que momento? (minuto:segundo; deixe vazio para o vídeo inteiro)'),
+    p.video && el('div', { class: 'gravador' }, el('input', { id: 'f-momento', type: 'text', inputmode: 'numeric', placeholder: '0:07', style: 'width:6em' }),
+      el('button', { class: 'botao', onclick: usarPontoAtual }, 'Usar o ponto atual do vídeo')),
+    p.video && el('div', { id: 'f-quadro' }),
     p.slides.length > 1 && !p.video && el('label', { for: 'f-slide' }, 'Em qual slide?'),
     p.slides.length > 1 && !p.video && el('select', { id: 'f-slide' }, el('option', { value: '' }, 'O post inteiro'), p.slides.map((_, i) => el('option', { value: i + 1 }, 'Slide ' + (i + 1)))),
     el('label', {}, 'Fale (áudio)'),
@@ -169,10 +191,12 @@ function desenhar() {
     el('div', { class: 'legenda-post' + (p.legenda ? '' : ' vazia') }, p.legenda || (doCliente ? 'A legenda é sua.' : 'Legenda ainda a definir.'))));
 
   const linhas = [...(p.historico || []).map((h) => ({ ...h, classe: h.quem === 'Amanda' ? 'amanda' : '' })),
-    ...minhas.map((a) => ({ versao: a.versao, quando: a.quando, quem: 'Amanda', classe: 'amanda', pendente: !ENVIO_URL, texto: textoDa(a) }))];
+    ...minhas.map((a) => ({ versao: a.versao, quando: a.quando, quem: 'Amanda', classe: 'amanda', pendente: !ENVIO_URL, texto: textoDa(a), momento: a.momento, quadro: a.quadro }))];
   corpo.push(el('div', { class: 'bloco' }, el('h3', {}, 'Histórico deste post'),
     linhas.length ? el('ul', { class: 'historico' }, linhas.map((h) => el('li', { class: h.classe },
       el('div', { class: 'cab' }, el('b', {}, h.quem), ' · ' + h.quando + ' · v' + h.versao, h.pendente && el('span', { class: 'pendente' }, 'só neste aparelho')),
+      h.momento != null && el('button', { class: 'botao', style: 'margin:4px 0', onclick: () => irPara(h.momento) }, '▶ ir para ' + fmtT(h.momento)),
+      h.quadro && el('img', { src: h.quadro, alt: 'Quadro do vídeo em ' + fmtT(h.momento || 0), style: 'width:64px;display:block;margin:4px 0;border-radius:6px' }),
       el('div', {}, h.texto)))) : el('div', { class: 'dica' }, 'Ainda sem pedidos.')));
 
   $('#folha-corpo').replaceChildren(...corpo.filter(Boolean));
@@ -181,7 +205,7 @@ function textoDa(a) {
   if (a.tipo === 'aprovar') return 'Aprovou a versão ' + a.versao + '.';
   if (a.tipo === 'opcao') return 'Escolheu: ' + a.texto + '.';
   if (a.tipo === 'puxar') return 'Puxou do stand-by para ' + a.texto + '.';
-  return [a.slide && 'Slide ' + a.slide + ':', a.texto, a.audio && '🎙 áudio de ' + a.audio + ' s', a.ref && 'Referência: ' + a.ref, a.fundo && 'Foto de fundo: ' + a.fundo].filter(Boolean).join(' ');
+  return [a.momento != null && fmtT(a.momento) + ':', a.slide && 'Slide ' + a.slide + ':', a.texto, a.audio && '🎙 áudio de ' + a.audio + ' s', a.ref && 'Referência: ' + a.ref, a.fundo && 'Foto de fundo: ' + a.fundo].filter(Boolean).join(' ');
 }
 const base = (tipo, extra = {}) => ({ id: aberto.id, tipo, versao: aberto.versao, quando: agora(), ...extra });
 function aprovar() { gravar(base('aprovar')); desenhar(); avisar('Versão ' + aberto.versao + ' aprovada.'); }
@@ -191,15 +215,28 @@ function puxar() {
   gravar(base('puxar', { texto: d.trim() })); desenhar(); avisar('Pedido anotado: ' + d.trim() + '.');
 }
 function alternarForm(mostrar) {
-  const f = $('#form'); f.hidden = !mostrar;
+  const f = $('#form'); f.hidden = !mostrar; if (mostrar) alternarForm.quadro = alternarForm.quadro || '';
   if (mostrar) { const s = $('#f-slide'); if (s && carrossel.trilho.atual) s.value = String(carrossel.trilho.atual + 1); f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else pararGravacao(true);
 }
+function usarPontoAtual() {
+  const vd = carrossel.video; if (!vd) return;
+  vd.pause(); $('#f-momento').value = fmtT(vd.currentTime);
+  alternarForm.quadro = quadroDoVideo(vd);
+  const q = $('#f-quadro'); q.replaceChildren(...(alternarForm.quadro ? [el('img', { src: alternarForm.quadro, alt: 'Quadro pausado', style: 'width:90px;border-radius:6px' })] : []));
+}
+function ajusteNoMomento() { alternarForm(true); usarPontoAtual(); }
+function irPara(t) {
+  const vd = carrossel.video; if (!vd) return;
+  $('#folha').scrollTo({ top: 0, behavior: 'smooth' }); vd.currentTime = t; vd.pause();
+}
 function enviarAjuste() {
   const v = (id) => ($(id) ? $(id).value.trim() : '');
-  const acao = base('ajuste', { slide: v('#f-slide'), texto: v('#f-texto'), ref: v('#f-ref'), fundo: v('#f-fundo'), audio: gravacao && gravacao.pronto ? gravacao.segundos : 0 });
+  const mt = v('#f-momento'), mom = mt ? lerT(mt) : null;
+  if (mt && mom == null) return avisar('Escreva o momento assim: 0:07.');
+  const acao = base('ajuste', { slide: v('#f-slide'), momento: mom, quadro: mom != null ? (alternarForm.quadro || '') : '', texto: v('#f-texto'), ref: v('#f-ref'), fundo: v('#f-fundo'), audio: gravacao && gravacao.pronto ? gravacao.segundos : 0 });
   if (!acao.texto && !acao.audio && !acao.ref && !acao.fundo) return avisar('Escreva, grave um áudio ou cole um link.');
-  gravar(acao); pararGravacao(true); desenhar(); avisar('Pedido anotado.');
+  gravar(acao); alternarForm.quadro = ''; pararGravacao(true); desenhar(); avisar('Pedido anotado.');
 }
 
 /* ---------- áudio ---------- */
