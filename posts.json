@@ -363,7 +363,7 @@
    "tipo": "carrossel",
    "quem": "mari",
    "status": "ajustado",
-   "versao": 4,
+   "versao": 5,
    "legenda": "",
    "historico": [
     {
@@ -395,6 +395,12 @@
      "quando": "20/12",
      "quem": "Mari",
      "texto": "Frase empilhada e estreita no centro, como no desenho da Amanda no slide 4, mantendo as maiúsculas e minúsculas da frase original."
+    },
+    {
+     "versao": 5,
+     "quando": "20/12",
+     "quem": "Mari",
+     "texto": "Mesmas quebras de linha, bloco de texto centralizado na vertical em todos os slides e \"para\" no lugar de \"pra\"."
     }
    ],
    "slides": [
