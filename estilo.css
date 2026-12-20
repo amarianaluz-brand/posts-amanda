@@ -150,3 +150,6 @@ button.selo { cursor: pointer; }
 .aviso { display: flex; align-items: center; gap: 12px; }
 .aviso[hidden] { display: none; }
 .desfazer-aviso { color: #ffd43b; font-weight: 700; padding: 0; }
+
+.botao.inteiro { display: block; width: 100%; margin-top: 8px; }
+.botao.inteiro.escolhido { background: var(--azul); color: #fff; }

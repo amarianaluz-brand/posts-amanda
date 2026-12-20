@@ -190,7 +190,7 @@ function carrossel(p) {
     const i = Math.round(trilho.scrollLeft / trilho.clientWidth);
     if (i === trilho.atual) return; trilho.atual = i;
     contador.textContent = i + 1 + '/' + n; [...pontos.children].forEach((x, k) => x.classList.toggle('atual', k === i));
-    const sel = $('#f-slide'); if (sel) sel.value = String(i + 1);
+    const sel = $('#f-slide'); if (sel && !sel.dataset.fixo) sel.value = String(i + 1);  // acompanha o slide da tela, salvo se ela escolheu o post inteiro
   }, { passive: true });
   trilho.atual = 0; carrossel.trilho = trilho; carrossel.video = p.video ? midias[0] : null;
   if (n === 1) return [el('div', { class: 'carrossel' }, trilho)];
@@ -237,7 +237,8 @@ function desenhar() {
       el('button', { class: 'botao', onclick: usarPontoAtual }, 'Usar o ponto atual do vídeo')),
     p.video && el('div', { id: 'f-quadro' }),
     p.slides.length > 1 && !p.video && el('label', { for: 'f-slide' }, 'Em qual slide?'),
-    p.slides.length > 1 && !p.video && el('select', { id: 'f-slide' }, el('option', { value: '' }, 'O post inteiro'), p.slides.map((_, i) => el('option', { value: i + 1 }, 'Slide ' + (i + 1)))),
+    p.slides.length > 1 && !p.video && el('select', { id: 'f-slide', onchange: (e) => slideEscolhido(e.target.value) }, el('option', { value: '' }, 'O post inteiro'), p.slides.map((_, i) => el('option', { value: i + 1 }, 'Slide ' + (i + 1)))),
+    p.slides.length > 1 && !p.video && el('button', { type: 'button', class: 'botao inteiro', id: 'f-inteiro', onclick: () => slideEscolhido('') }, 'Ajuste no post inteiro'),
     el('label', {}, 'Fale (áudio)'),
     el('div', { class: 'gravador' }, el('button', { class: 'gravar', id: 'gravar', onclick: alternarGravacao }, '🎙 Gravar áudio'), el('span', { id: 'tempo', class: 'dica' })),
     el('label', { for: 'f-texto' }, 'Ou escreva'),
@@ -285,9 +286,17 @@ async function pedirStandby() { const a = await gravar(base('standby')); desenha
 async function voltarFeed() { const a = await gravar(base('feed')); desenhar(); avisar('Pedido anotado: o post volta ao feed.', a); }
 function alternarForm(mostrar) {
   const f = $('#form'); f.hidden = !mostrar; if (mostrar) alternarForm.quadro = alternarForm.quadro || '';
-  if (mostrar) { const s = $('#f-slide'); if (s && carrossel.trilho.atual) s.value = String(carrossel.trilho.atual + 1); f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  if (mostrar) { const s = $('#f-slide'); if (s) { delete s.dataset.fixo; s.value = String((carrossel.trilho.atual || 0) + 1); marcarInteiro(); } f.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
   else pararGravacao(true);
 }
+// "Ajuste no post inteiro" trava a escolha; escolher um slide no campo leva o carrossel até ele e volta a acompanhar a tela
+function slideEscolhido(v) {
+  const s = $('#f-slide'); if (!s) return; s.value = v;
+  if (v) { delete s.dataset.fixo; const t = carrossel.trilho; if (t) t.scrollTo({ left: (+v - 1) * t.clientWidth, behavior: 'smooth' }); }
+  else s.dataset.fixo = '1';
+  marcarInteiro();
+}
+function marcarInteiro() { const s = $('#f-slide'), b = $('#f-inteiro'); if (s && b) b.classList.toggle('escolhido', !!s.dataset.fixo); }
 function usarPontoAtual() {
   const vd = carrossel.video; if (!vd) return;
   vd.pause(); $('#f-momento').value = fmtT(vd.currentTime);
