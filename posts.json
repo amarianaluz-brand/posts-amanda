@@ -1,12 +1,12 @@
 {
- "atualizado": "2026-12-19",
+ "atualizado": "20/12/2026",
  "perfil": {
   "usuario": "amandajhessy",
   "nome": "Amanda Jhessy | Nutri",
   "categoria": "Nutricionista",
-  "posts": "239",
-  "seguidores": "3.642",
-  "seguindo": "2.915",
+  "posts": "240",
+  "seguidores": "3.653",
+  "seguindo": "2.916",
   "bio": [
    "Meu cabelo e meu intestino são temperamentais 🐡",
    "rotina • comprinhas • endometriose",
@@ -49,8 +49,8 @@
    "titulo": "Parece que eu não fiz nada esse ano, mas...",
    "tipo": "carrossel",
    "quem": "mari",
-   "status": "planejado",
-   "versao": 9,
+   "status": "ajustado",
+   "versao": 10,
    "legenda": "",
    "historico": [
     {
@@ -82,6 +82,12 @@
      "quando": "19/12, tarde",
      "quem": "Mari",
      "texto": "Capa com a frase no mesmo tamanho de fonte do post da Sephora (84 px), em duas linhas, fora do cabelo."
+    },
+    {
+     "versao": 10,
+     "quando": "20/12",
+     "quem": "Mari",
+     "texto": "Refeito no formato da trend: um mês por slide, só conquistas e momentos bons, uma fonte e um tamanho só, sempre no mesmo lugar. Sem o slide da Fefê, \"e esquiando pela primeira vez\", entram o corte que viralizou, os 3 mil seguidores (foto do bolinho) e os brindes do GymRats. 14 slides."
     }
    ],
    "slides": [
@@ -98,10 +104,7 @@
     "artes/2026-12-31-parece-que-eu-nao-fiz-nada/11.jpg",
     "artes/2026-12-31-parece-que-eu-nao-fiz-nada/12.jpg",
     "artes/2026-12-31-parece-que-eu-nao-fiz-nada/13.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/14.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/15.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/16.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/17.jpg"
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/14.jpg"
    ],
    "capa": "artes/2026-12-31-parece-que-eu-nao-fiz-nada/capa.jpg"
   },
@@ -360,7 +363,7 @@
    "tipo": "carrossel",
    "quem": "mari",
    "status": "ajustado",
-   "versao": 2,
+   "versao": 3,
    "legenda": "",
    "historico": [
     {
@@ -380,6 +383,12 @@
      "quando": "18/12, noite",
      "quem": "Mari",
      "texto": "Frases centralizadas, linhas mais largas e mais altas, 8 slides, sem tarja."
+    },
+    {
+     "versao": 3,
+     "quando": "20/12",
+     "quem": "Mari",
+     "texto": "Slide 8: frase mais centralizada na vertical e empilhada em 3 linhas, menos esparramada na horizontal."
     }
    ],
    "slides": [
@@ -439,62 +448,62 @@
    "capa": "artes/no-ar/02.jpg"
   },
   {
-   "link": "https://www.instagram.com/reel/DhGfOCRMbe_/",
+   "link": "https://www.instagram.com/reel/DhJXbZJsuz8/",
    "tipo": "reels",
    "fixado": false,
    "capa": "artes/no-ar/03.jpg"
   },
   {
-   "link": "https://www.instagram.com/reel/DhA4sdeR7xN/",
+   "link": "https://www.instagram.com/reel/DhGfOCRMbe_/",
    "tipo": "reels",
    "fixado": false,
    "capa": "artes/no-ar/04.jpg"
   },
   {
+   "link": "https://www.instagram.com/reel/DhA4sdeR7xN/",
+   "tipo": "reels",
+   "fixado": false,
+   "capa": "artes/no-ar/05.jpg"
+  },
+  {
    "link": "https://www.instagram.com/p/DhDc0ftoMVe/",
    "tipo": "carrossel",
    "fixado": false,
-   "capa": "artes/no-ar/05.jpg"
+   "capa": "artes/no-ar/06.jpg"
   },
   {
    "link": "https://www.instagram.com/reel/Dg8dfJ-zngm/",
    "tipo": "reels",
    "fixado": false,
-   "capa": "artes/no-ar/06.jpg"
+   "capa": "artes/no-ar/07.jpg"
   },
   {
    "link": "https://www.instagram.com/p/Dg0eymSsoty/",
    "tipo": "foto",
    "fixado": false,
-   "capa": "artes/no-ar/07.jpg"
+   "capa": "artes/no-ar/08.jpg"
   },
   {
    "link": "https://www.instagram.com/reel/Df-1wsPMLNe/",
    "tipo": "reels",
    "fixado": false,
-   "capa": "artes/no-ar/08.jpg"
+   "capa": "artes/no-ar/09.jpg"
   },
   {
    "link": "https://www.instagram.com/reel/DgDPFlcs-PD/",
    "tipo": "reels",
    "fixado": false,
-   "capa": "artes/no-ar/09.jpg"
+   "capa": "artes/no-ar/10.jpg"
   },
   {
    "link": "https://www.instagram.com/p/DgdlcKps6rV/",
    "tipo": "foto",
    "fixado": false,
-   "capa": "artes/no-ar/10.jpg"
+   "capa": "artes/no-ar/11.jpg"
   },
   {
    "link": "https://www.instagram.com/reel/Dfzk7L4MJXF/",
    "tipo": "reels",
-   "fixado": false,
-   "capa": "artes/no-ar/11.jpg"
-  },
-  {
-   "link": "https://www.instagram.com/p/DgNVKyxoS2O/",
-   "tipo": "carrossel",
    "fixado": false,
    "capa": "artes/no-ar/12.jpg"
   }
