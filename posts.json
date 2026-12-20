@@ -363,7 +363,7 @@
    "tipo": "carrossel",
    "quem": "mari",
    "status": "ajustado",
-   "versao": 3,
+   "versao": 4,
    "legenda": "",
    "historico": [
     {
@@ -389,6 +389,12 @@
      "quando": "20/12",
      "quem": "Mari",
      "texto": "Slide 8: frase mais centralizada na vertical e empilhada em 3 linhas, menos esparramada na horizontal."
+    },
+    {
+     "versao": 4,
+     "quando": "20/12",
+     "quem": "Mari",
+     "texto": "Frase empilhada e estreita no centro, como no desenho da Amanda no slide 4, mantendo as maiúsculas e minúsculas da frase original."
     }
    ],
    "slides": [
