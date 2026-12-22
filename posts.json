@@ -50,7 +50,7 @@
    "tipo": "carrossel",
    "quem": "mari",
    "status": "ajustado",
-   "versao": 11,
+   "versao": 12,
    "legenda": "",
    "historico": [
     {
@@ -94,6 +94,12 @@
      "quando": "22/12",
      "quem": "Mari",
      "texto": "Nenhum slide cita mês. Saiu o slide dos waffles (agora são 13). No baile, zoom na foto para cortar o rosto das pessoas de trás."
+    },
+    {
+     "versao": 12,
+     "quando": "22/12",
+     "quem": "Mari",
+     "texto": "Slide 2 com a sua frase: \"maior evento de inovações da indústria de alimentos e suplementos\"."
     }
    ],
    "slides": [
@@ -251,7 +257,7 @@
    "quem": "mari",
    "status": "ajustado",
    "versao": 4,
-   "legenda": "",
+   "legenda": "A ceia nem começou e o meu bucho já vestiu a armadura 😂\nMarca a amiga que também vai para a guerra no Natal 🐥",
    "nota": "Os slides 2 (batalha de Natal) e 3 (fominha de blusinha verde) são as suas ideias de 17 e 18/12. As frases deles são proposta: pode trocar.",
    "historico": [
     {
@@ -277,6 +283,12 @@
      "quando": "22/12",
      "quem": "Mari",
      "texto": "Slide 2 com a sua frase: \"Todas as comidas do Natal contra uma guerreira do bucho de endometriose\"."
+    },
+    {
+     "versao": 4,
+     "quando": "22/12",
+     "quem": "Mari",
+     "texto": "Entrou a legenda. As artes não mudaram."
     }
    ],
    "slides": [
