@@ -199,6 +199,12 @@
      "quando": "22/12",
      "quem": "Mari",
      "texto": "Capa em caixa baixa, como você escolheu. Slide 9 com a sua foto da ioga: são 3 opções para você escolher aqui embaixo."
+    },
+    {
+     "versao": 9,
+     "quando": "22/12",
+     "quem": "Mari",
+     "texto": "Slide 9 com a opção que você escolheu: só a ioga."
     }
    ],
    "slides": [
@@ -213,24 +219,7 @@
     "artes/2026-12-29-retrospectiva-fitness/09.jpg",
     "artes/2026-12-29-retrospectiva-fitness/10.jpg"
    ],
-   "capa": "artes/2026-12-29-retrospectiva-fitness/capa.jpg",
-   "opcoes": {
-    "pergunta": "Qual versão do slide 9 você prefere?",
-    "itens": [
-     {
-      "rotulo": "Só a ioga",
-      "img": "artes/2026-12-29-retrospectiva-fitness/opcao-a.jpg"
-     },
-     {
-      "rotulo": "Como era antes",
-      "img": "artes/2026-12-29-retrospectiva-fitness/opcao-b.jpg"
-     },
-     {
-      "rotulo": "Ioga + hyrox",
-      "img": "artes/2026-12-29-retrospectiva-fitness/opcao-c.jpg"
-     }
-    ]
-   }
+   "capa": "artes/2026-12-29-retrospectiva-fitness/capa.jpg"
   },
   {
    "id": "2026-12-25-reels-amanda",
