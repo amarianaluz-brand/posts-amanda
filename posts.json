@@ -1,5 +1,5 @@
 {
- "atualizado": "20/12/2026",
+ "atualizado": "22/12/2026",
  "perfil": {
   "usuario": "amandajhessy",
   "nome": "Amanda Jhessy | Nutri",
@@ -50,7 +50,7 @@
    "tipo": "carrossel",
    "quem": "mari",
    "status": "ajustado",
-   "versao": 10,
+   "versao": 11,
    "legenda": "",
    "historico": [
     {
@@ -88,6 +88,12 @@
      "quando": "20/12",
      "quem": "Mari",
      "texto": "Refeito no formato da trend: um mês por slide, só conquistas e momentos bons, uma fonte e um tamanho só, sempre no mesmo lugar. Sem o slide da Fefê, \"e esquiando pela primeira vez\", entram o corte que viralizou, os 3 mil seguidores (foto do bolinho) e os brindes do GymRats. 14 slides."
+    },
+    {
+     "versao": 11,
+     "quando": "22/12",
+     "quem": "Mari",
+     "texto": "Nenhum slide cita mês. Saiu o slide dos waffles (agora são 13). No baile, zoom na foto para cortar o rosto das pessoas de trás."
     }
    ],
    "slides": [
@@ -103,8 +109,7 @@
     "artes/2026-12-31-parece-que-eu-nao-fiz-nada/10.jpg",
     "artes/2026-12-31-parece-que-eu-nao-fiz-nada/11.jpg",
     "artes/2026-12-31-parece-que-eu-nao-fiz-nada/12.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/13.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/14.jpg"
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/13.jpg"
    ],
    "capa": "artes/2026-12-31-parece-que-eu-nao-fiz-nada/capa.jpg"
   },
@@ -131,8 +136,8 @@
    "titulo": "Retrospectiva fitness 2026",
    "tipo": "carrossel",
    "quem": "mari",
-   "status": "ajuste_pedido",
-   "versao": 8,
+   "status": "ajustado",
+   "versao": 9,
    "legenda": "Fiz a minha retrospectiva fitness e os números não mentem 😅\nVontade de desistir: 41x. Desisti: 0x. Pé: quebrado.\nQual dessas você também bateu a meta? Me conta aqui 🧡",
    "historico": [
     {
@@ -182,6 +187,12 @@
      "quando": "19/12",
      "quem": "Mari",
      "texto": "Último slide: texto saiu de cima do rosto. A foto foi reenquadrada e o texto passou para a grama, abaixo do vestido; o título ficou no céu."
+    },
+    {
+     "versao": 9,
+     "quando": "22/12",
+     "quem": "Mari",
+     "texto": "Capa em caixa baixa, como você escolheu. Slide 9 com a sua foto da ioga: são 3 opções para você escolher aqui embaixo."
     }
    ],
    "slides": [
@@ -198,15 +209,19 @@
    ],
    "capa": "artes/2026-12-29-retrospectiva-fitness/capa.jpg",
    "opcoes": {
-    "pergunta": "Qual capa você prefere?",
+    "pergunta": "Qual versão do slide 9 você prefere?",
     "itens": [
      {
-      "rotulo": "Caixa baixa",
+      "rotulo": "Só a ioga",
       "img": "artes/2026-12-29-retrospectiva-fitness/opcao-a.jpg"
      },
      {
-      "rotulo": "Caixa alta",
+      "rotulo": "Como era antes",
       "img": "artes/2026-12-29-retrospectiva-fitness/opcao-b.jpg"
+     },
+     {
+      "rotulo": "Ioga + hyrox",
+      "img": "artes/2026-12-29-retrospectiva-fitness/opcao-c.jpg"
      }
     ]
    }
@@ -234,8 +249,8 @@
    "titulo": "Memes da passarinha",
    "tipo": "carrossel",
    "quem": "mari",
-   "status": "planejado",
-   "versao": 3,
+   "status": "ajustado",
+   "versao": 4,
    "legenda": "",
    "nota": "Os slides 2 (batalha de Natal) e 3 (fominha de blusinha verde) são as suas ideias de 17 e 18/12. As frases deles são proposta: pode trocar.",
    "historico": [
@@ -256,6 +271,12 @@
      "quando": "19/12, manhã",
      "quem": "Mari",
      "texto": "Tudo num carrossel só, em 23/12, começando pelo chocotone."
+    },
+    {
+     "versao": 4,
+     "quando": "22/12",
+     "quem": "Mari",
+     "texto": "Slide 2 com a sua frase: \"Todas as comidas do Natal contra uma guerreira do bucho de endometriose\"."
     }
    ],
    "slides": [
@@ -362,7 +383,7 @@
    "titulo": "A sacolinha listrada (Sephora)",
    "tipo": "carrossel",
    "quem": "mari",
-   "status": "ajustado",
+   "status": "aprovado",
    "versao": 5,
    "legenda": "",
    "historico": [
@@ -401,6 +422,12 @@
      "quando": "20/12",
      "quem": "Mari",
      "texto": "Mesmas quebras de linha, bloco de texto centralizado na vertical em todos os slides e \"para\" no lugar de \"pra\"."
+    },
+    {
+     "versao": 5,
+     "quando": "21/12",
+     "quem": "Mari",
+     "texto": "Liberada para postar."
     }
    ],
    "slides": [

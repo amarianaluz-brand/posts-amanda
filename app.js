@@ -102,7 +102,7 @@ function dataDe(p) { const ag = agendaDe(p); return ag && (ag.tipo === 'data' ||
 const todos = () => [...D.posts, ...D.standby];
 function statusDe(p) {
   const ag = agendaDe(p); if (ag && ag.tipo === 'standby') return 'standby';
-  const ult = acoesDe(p.id).filter((a) => a.tipo === 'aprovar' || a.tipo === 'ajuste').pop();
+  const ult = acoesDe(p.id).filter((a) => a.versao === p.versao && (a.tipo === 'aprovar' || a.tipo === 'ajuste')).pop();
   if (!ult) return p.status;
   return ult.tipo === 'aprovar' ? 'aprovado' : 'ajuste_pedido';
 }
