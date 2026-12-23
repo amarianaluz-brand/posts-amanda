@@ -1,5 +1,5 @@
 {
- "atualizado": "22/12/2026",
+ "atualizado": "23/12/2026",
  "perfil": {
   "usuario": "amandajhessy",
   "nome": "Amanda Jhessy | Nutri",
@@ -51,7 +51,7 @@
    "quem": "mari",
    "status": "ajustado",
    "versao": 12,
-   "legenda": "",
+   "legenda": "A gente chega em dezembro achando que não fez nada. Aí abre a galeria e vê o tanto que viveu 🥹\nAbre a sua hoje e me conta: qual foi o seu melhor dia aleatório de 2026?",
    "historico": [
     {
      "versao": 1,
@@ -100,6 +100,12 @@
      "quando": "22/12",
      "quem": "Mari",
      "texto": "Slide 2 com a sua frase: \"maior evento de inovações da indústria de alimentos e suplementos\"."
+    },
+    {
+     "versao": 12,
+     "quando": "23/12",
+     "quem": "Mari",
+     "texto": "Entrou a legenda. As artes não mudaram."
     }
    ],
    "slides": [
