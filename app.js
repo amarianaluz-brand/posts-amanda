@@ -61,7 +61,7 @@ function lerTudo() {
 /* desfazer não apaga nada: grava uma ação 'desfazer' que anula a ação 'alvo' */
 function desfeitas() { const m = new Map(); lerTudo().filter((a) => a.tipo === 'desfazer').forEach((a) => m.set(a.alvo, a)); return m; }
 function ler() { const d = desfeitas(); return lerTudo().filter((a) => a.tipo !== 'desfazer' && !d.has(a.uid)); }
-function historicoDe(id) { const d = desfeitas(); return lerTudo().filter((a) => a.id === id && a.tipo !== 'desfazer').map((a) => ({ ...a, desfeita: d.get(a.uid) })); }
+function historicoDe(id) { const d = desfeitas(); return lerTudo().filter((a) => mexeEm(a, id) && a.tipo !== 'desfazer').map((a) => (a.tipo === 'ordem' ? { ...a, para: a.datas[id], versao: achar(id).versao } : a)).map((a) => ({ ...a, desfeita: d.get(a.uid) })); }
 const nomeDe = (a) => a.autor || 'sem nome';
 function desfazer(a, depois) {
   if (!confirm('Desfazer isto?\n\n' + nomeDe(a) + ', ' + a.quando + ': ' + (a.id === 'ideias' ? (a.texto || 'mensagem') : textoDa(a)))) return;
@@ -90,7 +90,12 @@ function carregarRemotas() {
 const acoesDe = (id) => ler().filter((a) => a.id === id);
 /* onde o post está e em que data, considerando os pedidos de stand-by e de nova data */
 const ehDeFeed = (p) => D.posts.includes(p);
-function agendaDe(p) { return acoesDe(p.id).filter((a) => ['standby', 'data', 'puxar', 'feed'].includes(a.tipo)).pop(); }
+/* 'ordem' é uma ação só, do feed inteiro ({id: 'feed', datas: {post: data}}); para cada post ela vale como uma nova data */
+const mexeEm = (a, id) => a.id === id || (a.tipo === 'ordem' && a.datas && a.datas[id]);
+function agendaDe(p) {
+  const a = ler().filter((x) => mexeEm(x, p.id) && ['standby', 'data', 'puxar', 'feed', 'ordem'].includes(x.tipo)).pop();
+  return a && a.tipo === 'ordem' ? { ...a, tipo: 'data', dataIso: a.datas[p.id] } : a;
+}
 function lugarDe(p) {
   const ag = agendaDe(p);
   if (!ag) return ehDeFeed(p) ? 'feed' : 'standby';
@@ -130,9 +135,10 @@ function quadroPost(p) {
   const st = statusDe(p);
   const ag = agendaDe(p), mudou = ag && (ag.tipo === 'data' || ag.tipo === 'puxar');
   const rotulo = (dataDe(p) ? (mudou ? '→ ' : '') + dataCurta(dataDe(p)) + ' ' : '') + (p.tipo === 'reels' && p.quem === 'mari' ? 'reels Mari' : QUEM[p.quem]);
+  const org = { 'data-post': ehDeOrdem(p) ? p.id : null, 'data-sufixo': p.tipo === 'reels' && p.quem === 'mari' ? 'reels Mari' : QUEM[p.quem] };
   const aqui = p.link ? { class: 'quadro', href: p.link, target: '_blank', rel: 'noopener' } : { class: 'quadro', onclick: () => abrir(p.id) };
-  return el(p.link ? 'a' : 'button', { ...aqui, 'aria-label': p.titulo + ', ' + NOMES[st] },
-    el('img', { src: p.capa, alt: '', loading: 'lazy' }),
+  return el(p.link ? 'a' : 'button', { ...aqui, ...org, 'aria-label': p.titulo + ', ' + NOMES[st] },
+    el('img', { src: p.capa, alt: '', loading: 'lazy', draggable: 'false' }),
     p.previa && el('span', { class: 'tarja-previa' }, 'prévia'),
     svg(p.tipo),
     el('span', { class: 'tarja' }, el('i', { class: 'ponto s-' + st }), rotulo));
@@ -144,6 +150,7 @@ function quadroNoAr(n) {
 }
 function pendentes() { return todos().filter((p) => lugarDe(p) === 'feed' && p.quem === 'mari' && statusDe(p) !== 'aprovado').sort((x, y) => (dataDe(x) || '').localeCompare(dataDe(y) || '')); }
 function montarGrade() {
+  if (ORG.ativo) return;  /* não redesenha no meio da organização */
   const g = $('#grade'); let itens = [], legenda = true;
   if (aba === 'ideias') {
     legenda = false; itens = chatView();
@@ -157,11 +164,81 @@ function montarGrade() {
     if (!itens.length) itens = [el('p', { class: 'vazio' }, 'Nenhum post em stand-by.')];
   }
   g.replaceChildren(...itens);
+  $('#organizar').hidden = aba !== 'feed'; if (aba === 'feed') barraOrganizar();
   $('#legenda-status').replaceChildren(...(aba === 'ideias' ? [el('span', {}, 'Mande ideias de post e referências para a Mari. Pode ser áudio, texto ou link.')] : legenda ? Object.keys(NOMES).map((k) => el('span', {}, el('i', { class: 'ponto s-' + k }), NOMES[k])) : [el('span', {}, 'Posts guardados, fora do feed por enquanto. Abra um para puxar para uma data.')]));
   $('#conta-aprovar').textContent = pendentes().length || '';
   $('#conta-standby').textContent = todos().filter((p) => lugarDe(p) === 'standby').length || '';
   document.querySelectorAll('.abas button').forEach((b) => { const on = b.dataset.aba === aba; b.classList.toggle('ativa', on); b.setAttribute('aria-selected', on); });
   $('#rodape').textContent = 'Atualizado em ' + dataCurta(D.atualizado) + '. Toque num post para ver, aprovar ou pedir ajuste.';
+}
+
+/* ---------- organizar o feed: arrastar um post troca a ordem, e as datas já previstas se redistribuem ---------- */
+const ORG = { ativo: false, datas: [], antes: {}, arrasto: null, timer: 0, inicio: null };
+const ehDeOrdem = (p) => aba === 'feed' && !p.link && !p.fixado && dataDe(p) && statusDe(p) !== 'no_ar';
+const quadrosOrdem = () => [...document.querySelectorAll('#grade [data-post]')];
+function mudancas() { const m = {}; quadrosOrdem().forEach((q, i) => { const id = q.dataset.post; if (ORG.datas[i] !== ORG.antes[id]) m[id] = ORG.datas[i]; }); return m; }
+function barraOrganizar() {
+  const b = $('#organizar');
+  if (!ORG.ativo) return b.replaceChildren(el('button', { class: 'botao', onclick: entrarOrdem }, '⇅ Organizar o feed'), el('span', { class: 'dica' }, 'ou segure um post e arraste'));
+  const n = Object.keys(mudancas()).length;
+  b.replaceChildren(el('span', { class: 'dica' }, n ? n + (n === 1 ? ' post muda' : ' posts mudam') + ' de data' : 'Segure um post e arraste para outro lugar'),
+    el('button', { class: 'botao', onclick: () => sairOrdem() }, 'Cancelar'),
+    el('button', { class: 'botao primario', disabled: !n, onclick: salvarOrdem }, 'Salvar ordem'));
+}
+function entrarOrdem() {
+  if (ORG.ativo) return; const qs = quadrosOrdem(); if (qs.length < 2) return avisar('Não há posts para reorganizar.');
+  ORG.antes = Object.fromEntries(qs.map((q) => [q.dataset.post, dataDe(achar(q.dataset.post))]));
+  ORG.datas = qs.map((q) => ORG.antes[q.dataset.post]);  /* as datas ficam no lugar; quem muda são os posts */
+  ORG.ativo = true; document.body.classList.add('organizando'); barraOrganizar();
+}
+function sairOrdem() { soltar(); ORG.ativo = false; document.body.classList.remove('organizando'); montarGrade(); }
+async function salvarOrdem() {
+  const datas = mudancas(), ids = Object.keys(datas); if (!ids.length) return sairOrdem();
+  const linhas = ids.sort((x, y) => datas[x].localeCompare(datas[y])).map((id) => dataCurta(datas[id]) + ' ' + achar(id).titulo + ' (era ' + dataCurta(ORG.antes[id]) + ')');
+  const a = await gravar({ id: 'feed', tipo: 'ordem', versao: 0, quando: agora(), datas, texto: 'Nova ordem do feed: ' + linhas.join('; ') });
+  sairOrdem(); avisar('Nova ordem salva.', a);
+}
+function pintarDatas() {
+  quadrosOrdem().forEach((q, i) => { const mudou = ORG.datas[i] !== ORG.antes[q.dataset.post];
+    q.classList.toggle('mudou', mudou); q.querySelector('.tarja').lastChild.textContent = (mudou ? '→ ' : '') + dataCurta(ORG.datas[i]) + ' ' + q.dataset.sufixo; });
+}
+function pegar(q, x, y) {
+  entrarOrdem(); if (!ORG.ativo) return;
+  const r = q.getBoundingClientRect(), copia = q.cloneNode(true); copia.removeAttribute('data-post'); copia.className = 'quadro arrastado';
+  copia.style.width = r.width + 'px'; copia.style.height = r.height + 'px'; document.body.append(copia); q.classList.add('vaga');
+  ORG.arrasto = { q, copia, dx: x - r.left, dy: y - r.top, x, y }; if (navigator.vibrate) navigator.vibrate(15);
+  mover(x, y); rolar();
+}
+function mover(x, y) {
+  const a = ORG.arrasto; if (!a) return; a.x = x; a.y = y;
+  a.copia.style.transform = 'translate(' + (x - a.dx) + 'px,' + (y - a.dy) + 'px) scale(1.05)';
+  const sob = document.elementFromPoint(x, Math.max(52, Math.min(y, innerHeight - 90))), alvo = sob && sob.closest('#grade [data-post]');
+  if (!alvo || alvo === a.q) return;
+  const qs = quadrosOrdem(); qs.indexOf(alvo) > qs.indexOf(a.q) ? alvo.after(a.q) : alvo.before(a.q);
+  pintarDatas();
+}
+function rolar() {  /* perto da borda de cima ou de baixo, a página anda sozinha */
+  const a = ORG.arrasto; if (!a) return; const zona = 110, h = innerHeight;
+  const v = a.y < zona ? (a.y - zona) / 8 : a.y > h - zona ? (a.y - h + zona) / 8 : 0;
+  if (v) { scrollBy(0, v); mover(a.x, a.y); } requestAnimationFrame(rolar);
+}
+function soltar() {
+  clearTimeout(ORG.timer); ORG.inicio = null; const a = ORG.arrasto; if (!a) return;
+  ORG.arrasto = null; a.copia.remove(); a.q.classList.remove('vaga'); ORG.solto = Date.now(); barraOrganizar();
+}
+function ligarArrasto() {
+  const g = $('#grade'), quadro = (e) => e.target.closest && e.target.closest('[data-post]');
+  const comecar = (q, x, y) => { clearTimeout(ORG.timer); if (!q || ORG.arrasto) return; ORG.inicio = { x, y }; ORG.timer = setTimeout(() => pegar(q, ORG.inicio.x, ORG.inicio.y), ORG.ativo ? 180 : 420); };
+  const longe = (x, y) => ORG.inicio && Math.hypot(x - ORG.inicio.x, y - ORG.inicio.y) > 9;
+  g.addEventListener('touchstart', (e) => { if (e.touches.length > 1) return soltar(); comecar(quadro(e), e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  g.addEventListener('touchmove', (e) => { const d = e.touches[0]; if (ORG.arrasto) { e.preventDefault(); mover(d.clientX, d.clientY); } else if (longe(d.clientX, d.clientY)) clearTimeout(ORG.timer); }, { passive: false });
+  g.addEventListener('touchend', (e) => { if (ORG.arrasto) e.preventDefault(); soltar(); }); g.addEventListener('touchcancel', soltar);
+  g.addEventListener('mousedown', (e) => { if (e.button === 0) comecar(quadro(e), e.clientX, e.clientY); });
+  addEventListener('mousemove', (e) => { if (ORG.arrasto) mover(e.clientX, e.clientY); else if (longe(e.clientX, e.clientY)) clearTimeout(ORG.timer); });
+  addEventListener('mouseup', soltar);
+  g.addEventListener('dragstart', (e) => { if (quadro(e)) e.preventDefault(); });
+  g.addEventListener('contextmenu', (e) => { if (quadro(e)) e.preventDefault(); });
+  g.addEventListener('click', (e) => { if (ORG.ativo || Date.now() - (ORG.solto || 0) < 400) { e.preventDefault(); e.stopPropagation(); } }, true);
 }
 
 /* ---------- folha do post ---------- */
@@ -270,6 +347,7 @@ function textoDa(a) {
   if (a.tipo === 'aprovar') return 'Aprovou a versão ' + a.versao + '.';
   if (a.tipo === 'opcao') return 'Escolheu: ' + a.texto + '.';
   if (a.tipo === 'puxar') return 'Pediu para puxar do stand-by para ' + a.texto + '.';
+  if (a.tipo === 'ordem') return a.para ? 'Reorganizou o feed: este post foi para ' + dataCurta(a.para) + '. Desfazer volta a ordem de todos os posts movidos juntos.' : a.texto;
   if (a.tipo === 'data') return 'Pediu para postar em ' + a.texto + '.';
   if (a.tipo === 'standby') return 'Pediu para deixar em stand-by.';
   if (a.tipo === 'feed') return 'Pediu para voltar ao feed.';
@@ -400,7 +478,7 @@ function pararGravacao(descartar) {
 }
 
 /* ---------- início ---------- */
-document.querySelectorAll('.abas button').forEach((b) => b.addEventListener('click', () => { if (aba === 'ideias') pararGravacao(true); aba = b.dataset.aba; montarGrade(); }));
+document.querySelectorAll('.abas button').forEach((b) => b.addEventListener('click', () => { if (ORG.ativo) return avisar('Salve ou cancele a nova ordem primeiro.'); if (aba === 'ideias') pararGravacao(true); aba = b.dataset.aba; montarGrade(); }));
 $('#voltar').addEventListener('click', () => { if (history.state && history.state.id) history.back(); else { history.replaceState(null, '', location.pathname); fechar(); } });
 window.addEventListener('popstate', () => { const id = decodeURIComponent(location.hash.slice(1)); if (id && achar(id)) abrir(id, false); else fechar(); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && aberto) $('#voltar').click(); });
@@ -421,6 +499,7 @@ function telaDeNome() {
     t.hidden = false; document.body.style.overflow = 'hidden';
   });
 }
+ligarArrasto();
 $('#trocar-quem').addEventListener('click', () => { try { sessionStorage.removeItem(CHAVE + '-quem'); } catch { /* */ } autor = ''; telaDeNome().then(() => { montarGrade(); if (aberto) desenhar(); }); });
 fetch('posts.json', { cache: 'no-store' }).then((r) => r.json()).then((d) => {
   D = d; montarPerfil(); montarGrade(); carregarRemotas();

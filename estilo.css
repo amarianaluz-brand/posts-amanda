@@ -153,3 +153,19 @@ button.selo { cursor: pointer; }
 
 .botao.inteiro { display: block; width: 100%; margin-top: 8px; }
 .botao.inteiro.escolhido { background: var(--azul); color: #fff; }
+
+/* organizar o feed (arrastar) */
+.organizar { display: flex; align-items: center; gap: 8px; padding: 4px 12px 10px; background: var(--fundo); }
+.organizar[hidden] { display: none; }
+.organizar .dica { margin: 0; flex: 1; font-size: 12px; }
+.organizar .botao { flex: none; }
+.organizando .organizar { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 480px; z-index: 15; padding: 12px 12px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); }
+.organizando #app { padding-bottom: 80px; }
+.organizando .aviso { bottom: 90px; }
+.grade [data-post] { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.grade [data-post] img { -webkit-user-drag: none; pointer-events: none; }
+.organizando .quadro:not([data-post]):not(.arrastado) { opacity: .35; }
+.organizando .quadro.mudou .tarja { background: var(--azul); color: #fff; }
+.quadro.vaga { opacity: .25; }
+.quadro.arrastado { position: fixed; left: 0; top: 0; z-index: 30; pointer-events: none; box-shadow: 0 10px 28px rgba(0,0,0,.4); border-radius: 6px; }
+.quadro.arrastado .tarja { display: none; }
