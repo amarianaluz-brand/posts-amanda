@@ -1,12 +1,12 @@
 {
- "atualizado": "23/12/2026",
+ "atualizado": "2026-12-29",
  "perfil": {
   "usuario": "amandajhessy",
   "nome": "Amanda Jhessy | Nutri",
   "categoria": "Nutricionista",
-  "posts": "240",
-  "seguidores": "3.653",
-  "seguindo": "2.916",
+  "posts": "246",
+  "seguidores": "3.705",
+  "seguindo": "2.908",
   "bio": [
    "Meu cabelo e meu intestino são temperamentais 🐡",
    "rotina • comprinhas • endometriose",
@@ -38,6 +38,14 @@
    {
     "nome": "🇦🇷",
     "img": "artes/perfil/destaque-6.jpg"
+   },
+   {
+    "nome": "🇦🇼",
+    "img": "artes/perfil/destaque-7.jpg"
+   },
+   {
+    "nome": "💪🏻",
+    "img": "artes/perfil/destaque-8.jpg"
    }
   ],
   "avatar": "artes/perfil/avatar.jpg"
@@ -228,75 +236,6 @@
    "capa": "artes/2026-12-29-retrospectiva-fitness/capa.jpg"
   },
   {
-   "id": "2026-12-25-reels-amanda",
-   "data": "2026-12-25",
-   "titulo": "Reels da Amanda",
-   "tipo": "reels",
-   "quem": "amanda",
-   "status": "planejado",
-   "versao": 1,
-   "legenda": "",
-   "nota": "Espaço reservado para um reels seu. A foto é só para ilustrar o feed: você grava, edita e põe a sua capa.",
-   "previa": true,
-   "historico": [],
-   "slides": [
-    "artes/2026-12-25-reels-amanda/01.jpg"
-   ],
-   "capa": "artes/2026-12-25-reels-amanda/capa.jpg"
-  },
-  {
-   "id": "2026-12-23-memes-da-passarinha",
-   "data": "2026-12-23",
-   "titulo": "Memes da passarinha",
-   "tipo": "carrossel",
-   "quem": "mari",
-   "status": "ajustado",
-   "versao": 4,
-   "legenda": "A ceia nem começou e o meu bucho já vestiu a armadura 😂\nMarca a amiga que também vai para a guerra no Natal 🐥",
-   "nota": "Os slides 2 (batalha de Natal) e 3 (fominha de blusinha verde) são as suas ideias de 17 e 18/12. As frases deles são proposta: pode trocar.",
-   "historico": [
-    {
-     "versao": 1,
-     "quando": "18/12, 19h15",
-     "quem": "Amanda",
-     "texto": "Amou chocotone, P OSSO, carga e no meu limite. Pediu uma passarinha fominha de blusinha verde."
-    },
-    {
-     "versao": 2,
-     "quando": "19/12, manhã",
-     "quem": "Mari",
-     "texto": "Feitas a batalha de Natal (endobucho de armadura) e a fominha, com a passarinha magra e a sua blusa verde de pétalas."
-    },
-    {
-     "versao": 3,
-     "quando": "19/12, manhã",
-     "quem": "Mari",
-     "texto": "Tudo num carrossel só, em 23/12, começando pelo chocotone."
-    },
-    {
-     "versao": 4,
-     "quando": "22/12",
-     "quem": "Mari",
-     "texto": "Slide 2 com a sua frase: \"Todas as comidas do Natal contra uma guerreira do bucho de endometriose\"."
-    },
-    {
-     "versao": 4,
-     "quando": "22/12",
-     "quem": "Mari",
-     "texto": "Entrou a legenda. As artes não mudaram."
-    }
-   ],
-   "slides": [
-    "artes/2026-12-23-memes-da-passarinha/01.jpg",
-    "artes/2026-12-23-memes-da-passarinha/02.jpg",
-    "artes/2026-12-23-memes-da-passarinha/03.jpg",
-    "artes/2026-12-23-memes-da-passarinha/04.jpg",
-    "artes/2026-12-23-memes-da-passarinha/05.jpg",
-    "artes/2026-12-23-memes-da-passarinha/06.jpg"
-   ],
-   "capa": "artes/2026-12-23-memes-da-passarinha/capa.jpg"
-  },
-  {
    "id": "2026-12-22-reels-intestino-do-pai",
    "data": "2026-12-22",
    "titulo": "Reels: POV salvei o intestino do meu pai",
@@ -360,94 +299,6 @@
     "artes/2026-12-22-dezembro-expectativa-x-realidade/08.jpg"
    ],
    "capa": "artes/2026-12-22-dezembro-expectativa-x-realidade/capa.jpg"
-  },
-  {
-   "id": "2026-12-21-reels-da-escova",
-   "data": "2026-12-21",
-   "titulo": "Reels da escova",
-   "tipo": "reels",
-   "quem": "amanda",
-   "status": "planejado",
-   "versao": 1,
-   "legenda": "",
-   "nota": "Reels seu: você edita e posta, com a sua capa.",
-   "historico": [
-    {
-     "versao": 1,
-     "quando": "18/12, 19h20",
-     "quem": "Amanda",
-     "texto": "A foto da escova é a capa do reels que ela posta na segunda."
-    }
-   ],
-   "slides": [
-    "artes/2026-12-21-reels-da-escova/01.jpg"
-   ],
-   "capa": "artes/2026-12-21-reels-da-escova/capa.jpg"
-  },
-  {
-   "id": "2026-12-19-sephora",
-   "data": "2026-12-19",
-   "titulo": "A sacolinha listrada (Sephora)",
-   "tipo": "carrossel",
-   "quem": "mari",
-   "status": "aprovado",
-   "versao": 5,
-   "legenda": "",
-   "historico": [
-    {
-     "versao": 1,
-     "quando": "18/12, 19h09",
-     "quem": "Amanda",
-     "texto": "Carrossel com a mesma foto do namorado e uma frase por slide."
-    },
-    {
-     "versao": 1,
-     "quando": "18/12, 20h22",
-     "quem": "Amanda",
-     "texto": "Gostei, mas a frase centralizada, mais esticada e mais para cima. O slide do meio termina em \"Eu ensino ele a gostar.\" Mais 5 frases novas."
-    },
-    {
-     "versao": 2,
-     "quando": "18/12, noite",
-     "quem": "Mari",
-     "texto": "Frases centralizadas, linhas mais largas e mais altas, 8 slides, sem tarja."
-    },
-    {
-     "versao": 3,
-     "quando": "20/12",
-     "quem": "Mari",
-     "texto": "Slide 8: frase mais centralizada na vertical e empilhada em 3 linhas, menos esparramada na horizontal."
-    },
-    {
-     "versao": 4,
-     "quando": "20/12",
-     "quem": "Mari",
-     "texto": "Frase empilhada e estreita no centro, como no desenho da Amanda no slide 4, mantendo as maiúsculas e minúsculas da frase original."
-    },
-    {
-     "versao": 5,
-     "quando": "20/12",
-     "quem": "Mari",
-     "texto": "Mesmas quebras de linha, bloco de texto centralizado na vertical em todos os slides e \"para\" no lugar de \"pra\"."
-    },
-    {
-     "versao": 5,
-     "quando": "21/12",
-     "quem": "Mari",
-     "texto": "Liberada para postar."
-    }
-   ],
-   "slides": [
-    "artes/2026-12-19-sephora/01.jpg",
-    "artes/2026-12-19-sephora/02.jpg",
-    "artes/2026-12-19-sephora/03.jpg",
-    "artes/2026-12-19-sephora/04.jpg",
-    "artes/2026-12-19-sephora/05.jpg",
-    "artes/2026-12-19-sephora/06.jpg",
-    "artes/2026-12-19-sephora/07.jpg",
-    "artes/2026-12-19-sephora/08.jpg"
-   ],
-   "capa": "artes/2026-12-19-sephora/capa.jpg"
   }
  ],
  "standby": [
@@ -492,6 +343,42 @@
    "tipo": "reels",
    "fixado": true,
    "capa": "artes/no-ar/02.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhfzrI_s08Y/",
+   "tipo": "reels",
+   "fixado": false,
+   "capa": "artes/no-ar/2026-12-28-pe.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhOYl9TMYbW/",
+   "tipo": "reels",
+   "fixado": false,
+   "capa": "artes/no-ar/2026-12-21-escova.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhTU3rrMGQc/",
+   "tipo": "reels",
+   "fixado": false,
+   "capa": "artes/no-ar/2026-12-23-becky-bloom.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/p/DhS5ndojIkZ/",
+   "tipo": "carrossel",
+   "fixado": false,
+   "capa": "artes/no-ar/2026-12-23-passarinha.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/reel/DhQD_oZs2T9/",
+   "tipo": "reels",
+   "fixado": false,
+   "capa": "artes/no-ar/2026-12-22-ruivo.jpg"
+  },
+  {
+   "link": "https://www.instagram.com/p/DhNvJ1kIPSh/",
+   "tipo": "carrossel",
+   "fixado": false,
+   "capa": "artes/no-ar/2026-12-21-sephora.jpg"
   },
   {
    "link": "https://www.instagram.com/reel/DhJXbZJsuz8/",
