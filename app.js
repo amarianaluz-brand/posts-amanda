@@ -78,8 +78,16 @@ async function gravar(acao, extra = {}) {
   if (!ENVIO_URL) return acao;
   const corpo = { ...acao, ...extra };
   if (extra.audioBlob) { corpo.audioB64 = await arquivoB64(extra.audioBlob); corpo.audioMime = extra.audioBlob.type; delete corpo.audioBlob; }
-  fetch(ENVIO_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(corpo) }).then(() => setTimeout(carregarRemotas, 2500)).catch(() => {});
+  fetch(ENVIO_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(corpo) }).then(() => setTimeout(() => conferirSalvo(acao.uid), 2500)).catch(() => {});
   return acao;
+}
+/* o servidor recusa envios acima do limite por hora: se o pedido não apareceu na lista, avisa o cliente */
+async function conferirSalvo(uid, vez = 1) {
+  const antes = remotas; await carregarRemotas();
+  if (remotas === antes || remotas.some((a) => a.uid === uid)) return;
+  if (vez < 2) { setTimeout(() => conferirSalvo(uid, 2), 6000); return; }
+  avisar('O app está cheio e seu último pedido não foi salvo. Avise a Mari para liberar o salvamento.');
+  clearTimeout(avisar.t); $('#aviso').onclick = () => ($('#aviso').hidden = true);
 }
 function carregarRemotas() {
   if (!ENVIO_URL) return Promise.resolve();
