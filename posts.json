@@ -236,42 +236,6 @@
    "capa": "artes/2026-12-29-retrospectiva-fitness/capa.jpg"
   },
   {
-   "id": "2026-12-22-reels-intestino-do-pai",
-   "data": "2026-12-22",
-   "titulo": "Reels: POV salvei o intestino do meu pai",
-   "tipo": "reels",
-   "quem": "mari",
-   "status": "aprovado",
-   "versao": 2,
-   "legenda": "Ser filha da Vitalícia tem dessas: o intestino do meu pai agradece 😂🍊\nMarca aquele familiar que precisava de uma Amanda em casa 👇",
-   "historico": [
-    {
-     "versao": 1,
-     "quando": "11/12",
-     "quem": "Amanda",
-     "texto": "Quer o áudio do pai no perfil dela, inteiro, em POV, com vídeos dela com o pai e com a granola."
-    },
-    {
-     "versao": 2,
-     "quando": "14/12, noite",
-     "quem": "Mari",
-     "texto": "Texto \"POV: salvo o intestino do meu pai\", fonte branca sem tarja e mais vídeos seus."
-    },
-    {
-     "versao": 2,
-     "quando": "15/12",
-     "quem": "Amanda",
-     "texto": "Gostou. Aprovado."
-    }
-   ],
-   "drive": "https://drive.google.com/drive/folders/1ovTc93JfHHMLvIlZsVgWbe4y5oFKzQur",
-   "slides": [
-    "artes/2026-12-22-reels-intestino-do-pai/01.jpg"
-   ],
-   "capa": "artes/2026-12-22-reels-intestino-do-pai/capa.jpg",
-   "video": "artes/2026-12-22-reels-intestino-do-pai/video.mp4"
-  },
-  {
    "id": "2026-12-22-dezembro-expectativa-x-realidade",
    "data": "2026-12-22",
    "titulo": "Dezembro: expectativa x realidade",
@@ -329,6 +293,48 @@
     "artes/standby-sandalia-chanel/01.jpg"
    ],
    "capa": "artes/standby-sandalia-chanel/capa.jpg"
+  },
+  {
+   "id": "2026-12-22-reels-intestino-do-pai",
+   "titulo": "Reels: POV salvei o intestino do meu pai",
+   "tipo": "reels",
+   "quem": "mari",
+   "status": "aprovado",
+   "versao": 2,
+   "legenda": "Ser filha da Vitalícia tem dessas: o intestino do meu pai agradece 😂🍊\nMarca aquele familiar que precisava de uma Amanda em casa 👇",
+   "historico": [
+    {
+     "versao": 1,
+     "quando": "11/12",
+     "quem": "Amanda",
+     "texto": "Quer o áudio do pai no perfil dela, inteiro, em POV, com vídeos dela com o pai e com a granola."
+    },
+    {
+     "versao": 2,
+     "quando": "14/12, noite",
+     "quem": "Mari",
+     "texto": "Texto \"POV: salvo o intestino do meu pai\", fonte branca sem tarja e mais vídeos seus."
+    },
+    {
+     "versao": 2,
+     "quando": "15/12",
+     "quem": "Amanda",
+     "texto": "Gostou. Aprovado."
+    },
+    {
+     "versao": 2,
+     "quando": "29/12",
+     "quem": "Mari",
+     "texto": "Não foi publicado em 22/12. Fica em stand-by."
+    }
+   ],
+   "drive": "https://drive.google.com/drive/folders/1ovTc93JfHHMLvIlZsVgWbe4y5oFKzQur",
+   "slides": [
+    "artes/2026-12-22-reels-intestino-do-pai/01.jpg"
+   ],
+   "capa": "artes/2026-12-22-reels-intestino-do-pai/capa.jpg",
+   "video": "artes/2026-12-22-reels-intestino-do-pai/video.mp4",
+   "nota": "Aprovado, mas fora do feed por enquanto. Você pode puxar para uma data."
   }
  ],
  "no_ar": [
