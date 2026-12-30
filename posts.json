@@ -1,5 +1,5 @@
 {
- "atualizado": "2026-12-29",
+ "atualizado": "30/12/2026",
  "perfil": {
   "usuario": "amandajhessy",
   "nome": "Amanda Jhessy | Nutri",
@@ -52,14 +52,49 @@
  },
  "posts": [
   {
-   "id": "2026-12-31-parece-que-eu-nao-fiz-nada",
-   "data": "2026-12-31",
-   "titulo": "Parece que eu não fiz nada esse ano, mas...",
+   "id": "2027-01-01-super-sacola",
+   "data": "2027-01-01",
+   "titulo": "Minha super sacola",
    "tipo": "carrossel",
    "quem": "mari",
    "status": "ajustado",
-   "versao": 12,
-   "legenda": "A gente chega em dezembro achando que não fez nada. Aí abre a galeria e vê o tanto que viveu 🥹\nAbre a sua hoje e me conta: qual foi o seu melhor dia aleatório de 2026?",
+   "versao": 1,
+   "legenda": "Cabe tudo nessa sacola, só não cabe no orçamento. 🧡 O que tem na sua?",
+   "nota": "Os slides 1, 2 e 3 são as suas frases. Os slides 4, 5 e 6 são proposta: pode trocar. A data também é proposta.",
+   "historico": [
+    {
+     "versao": 1,
+     "quando": "23/12, 14h50",
+     "quem": "Amanda",
+     "texto": "Ideia: carrossel de memes com a foto segurando a super sacola, \"Eu\" e uma legenda na sacola por slide."
+    },
+    {
+     "versao": 1,
+     "quando": "30/12",
+     "quem": "Mari",
+     "texto": "Feito com a sua foto da sacola amarela. A estampa e o nome da marca saíram da sacola para a frase aparecer."
+    }
+   ],
+   "slides": [
+    "artes/2027-01-01-super-sacola/01.jpg",
+    "artes/2027-01-01-super-sacola/02.jpg",
+    "artes/2027-01-01-super-sacola/03.jpg",
+    "artes/2027-01-01-super-sacola/04.jpg",
+    "artes/2027-01-01-super-sacola/05.jpg",
+    "artes/2027-01-01-super-sacola/06.jpg"
+   ],
+   "capa": "artes/2027-01-01-super-sacola/capa.jpg"
+  },
+  {
+   "id": "2026-12-31-parece-que-eu-nao-fiz-nada",
+   "data": "2026-12-31",
+   "titulo": "Todo mundo posta vitória. Eu posto desgraça",
+   "tipo": "carrossel",
+   "quem": "mari",
+   "status": "ajustado",
+   "versao": 13,
+   "legenda": "Retrospectiva 2026, versão sem filtro e com um pé só 😂\nQual foi a sua maior desgraça do ano? Me conta para eu não sofrer sozinha 🧡",
+   "nota": "As frases são proposta em cima do que aconteceu no seu ano: pode trocar, cortar ou mandar uma desgraça melhor.",
    "historico": [
     {
      "versao": 1,
@@ -114,6 +149,12 @@
      "quando": "23/12",
      "quem": "Mari",
      "texto": "Entrou a legenda. As artes não mudaram."
+    },
+    {
+     "versao": 13,
+     "quando": "30/12",
+     "quem": "Mari",
+     "texto": "Refeito do zero, com humor: em vez das conquistas, as desgraças do ano. Fotos e frases novas, 9 slides."
     }
    ],
    "slides": [
@@ -125,11 +166,7 @@
     "artes/2026-12-31-parece-que-eu-nao-fiz-nada/06.jpg",
     "artes/2026-12-31-parece-que-eu-nao-fiz-nada/07.jpg",
     "artes/2026-12-31-parece-que-eu-nao-fiz-nada/08.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/09.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/10.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/11.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/12.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/13.jpg"
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/09.jpg"
    ],
    "capa": "artes/2026-12-31-parece-que-eu-nao-fiz-nada/capa.jpg"
   },
