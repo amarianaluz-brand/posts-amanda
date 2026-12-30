@@ -53,14 +53,14 @@
  "posts": [
   {
    "id": "2027-01-01-super-sacola",
-   "data": "2027-01-01",
+   "data": "2026-12-31",
    "titulo": "Minha super sacola",
    "tipo": "carrossel",
    "quem": "mari",
    "status": "ajustado",
-   "versao": 1,
+   "versao": 2,
    "legenda": "Cabe tudo nessa sacola, só não cabe no orçamento. 🧡 O que tem na sua?",
-   "nota": "Os slides 1, 2 e 3 são as suas frases. Os slides 4, 5 e 6 são proposta: pode trocar. A data também é proposta.",
+   "nota": "Os slides 1, 2 e 3 são as suas frases. Os slides 4 e 5 são proposta, agora sem falar de ano: pode trocar ou tirar.",
    "historico": [
     {
      "versao": 1,
@@ -73,6 +73,12 @@
      "quando": "30/12",
      "quem": "Mari",
      "texto": "Feito com a sua foto da sacola amarela. A estampa e o nome da marca saíram da sacola para a frase aparecer."
+    },
+    {
+     "versao": 2,
+     "quando": "30/12",
+     "quem": "Mari",
+     "texto": "Saiu a frase da loira natural e saíram as frases de 2026 e 2027. Entraram duas sem data. O post passou para 31/12."
     }
    ],
    "slides": [
@@ -80,95 +86,9 @@
     "artes/2027-01-01-super-sacola/02.jpg",
     "artes/2027-01-01-super-sacola/03.jpg",
     "artes/2027-01-01-super-sacola/04.jpg",
-    "artes/2027-01-01-super-sacola/05.jpg",
-    "artes/2027-01-01-super-sacola/06.jpg"
+    "artes/2027-01-01-super-sacola/05.jpg"
    ],
    "capa": "artes/2027-01-01-super-sacola/capa.jpg"
-  },
-  {
-   "id": "2026-12-31-parece-que-eu-nao-fiz-nada",
-   "data": "2026-12-31",
-   "titulo": "Todo mundo posta vitória. Eu posto desgraça",
-   "tipo": "carrossel",
-   "quem": "mari",
-   "status": "ajustado",
-   "versao": 13,
-   "legenda": "Retrospectiva 2026, versão sem filtro e com um pé só 😂\nQual foi a sua maior desgraça do ano? Me conta para eu não sofrer sozinha 🧡",
-   "nota": "As frases são proposta em cima do que aconteceu no seu ano: pode trocar, cortar ou mandar uma desgraça melhor.",
-   "historico": [
-    {
-     "versao": 1,
-     "quando": "18/12, 14h36",
-     "quem": "Mari",
-     "texto": "Primeira seleção de fotos, em 20 slides."
-    },
-    {
-     "versao": 1,
-     "quando": "18/12, 14h49",
-     "quem": "Amanda",
-     "texto": "Não gostei. Não é meme, é a trend fofinha de superação: \"Parece que eu não fiz nada esse ano, mas...\". Sem JoinGo e sem \"me arrastaram pra correr\"."
-    },
-    {
-     "versao": 7,
-     "quando": "18/12, tarde",
-     "quem": "Mari",
-     "texto": "Refeito na trend, com os marcos que você ditou, em ordem cronológica e com fotos novas."
-    },
-    {
-     "versao": 8,
-     "quando": "18/12, noite",
-     "quem": "Mari",
-     "texto": "Capa com a frase da trend, sem o slide das unhas, \"Inovei muito nas receitinhas fitness\", uma fonte só e sem tarja."
-    },
-    {
-     "versao": 9,
-     "quando": "19/12, tarde",
-     "quem": "Mari",
-     "texto": "Capa com a frase no mesmo tamanho de fonte do post da Sephora (84 px), em duas linhas, fora do cabelo."
-    },
-    {
-     "versao": 10,
-     "quando": "20/12",
-     "quem": "Mari",
-     "texto": "Refeito no formato da trend: um mês por slide, só conquistas e momentos bons, uma fonte e um tamanho só, sempre no mesmo lugar. Sem o slide da Fefê, \"e esquiando pela primeira vez\", entram o corte que viralizou, os 3 mil seguidores (foto do bolinho) e os brindes do GymRats. 14 slides."
-    },
-    {
-     "versao": 11,
-     "quando": "22/12",
-     "quem": "Mari",
-     "texto": "Nenhum slide cita mês. Saiu o slide dos waffles (agora são 13). No baile, zoom na foto para cortar o rosto das pessoas de trás."
-    },
-    {
-     "versao": 12,
-     "quando": "22/12",
-     "quem": "Mari",
-     "texto": "Slide 2 com a sua frase: \"maior evento de inovações da indústria de alimentos e suplementos\"."
-    },
-    {
-     "versao": 12,
-     "quando": "23/12",
-     "quem": "Mari",
-     "texto": "Entrou a legenda. As artes não mudaram."
-    },
-    {
-     "versao": 13,
-     "quando": "30/12",
-     "quem": "Mari",
-     "texto": "Refeito do zero, com humor: em vez das conquistas, as desgraças do ano. Fotos e frases novas, 9 slides."
-    }
-   ],
-   "slides": [
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/01.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/02.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/03.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/04.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/05.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/06.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/07.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/08.jpg",
-    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/09.jpg"
-   ],
-   "capa": "artes/2026-12-31-parece-que-eu-nao-fiz-nada/capa.jpg"
   },
   {
    "id": "2026-12-30-reels-amanda",
@@ -303,6 +223,96 @@
   }
  ],
  "standby": [
+  {
+   "id": "2026-12-31-parece-que-eu-nao-fiz-nada",
+   "titulo": "Todo mundo posta vitória. Eu posto desgraça",
+   "tipo": "carrossel",
+   "quem": "mari",
+   "status": "ajustado",
+   "versao": 13,
+   "legenda": "Retrospectiva 2026, versão sem filtro e com um pé só 😂\nQual foi a sua maior desgraça do ano? Me conta para eu não sofrer sozinha 🧡",
+   "nota": "Em stand-by a seu pedido. Fica guardado aqui, sem data.",
+   "historico": [
+    {
+     "versao": 1,
+     "quando": "18/12, 14h36",
+     "quem": "Mari",
+     "texto": "Primeira seleção de fotos, em 20 slides."
+    },
+    {
+     "versao": 1,
+     "quando": "18/12, 14h49",
+     "quem": "Amanda",
+     "texto": "Não gostei. Não é meme, é a trend fofinha de superação: \"Parece que eu não fiz nada esse ano, mas...\". Sem JoinGo e sem \"me arrastaram pra correr\"."
+    },
+    {
+     "versao": 7,
+     "quando": "18/12, tarde",
+     "quem": "Mari",
+     "texto": "Refeito na trend, com os marcos que você ditou, em ordem cronológica e com fotos novas."
+    },
+    {
+     "versao": 8,
+     "quando": "18/12, noite",
+     "quem": "Mari",
+     "texto": "Capa com a frase da trend, sem o slide das unhas, \"Inovei muito nas receitinhas fitness\", uma fonte só e sem tarja."
+    },
+    {
+     "versao": 9,
+     "quando": "19/12, tarde",
+     "quem": "Mari",
+     "texto": "Capa com a frase no mesmo tamanho de fonte do post da Sephora (84 px), em duas linhas, fora do cabelo."
+    },
+    {
+     "versao": 10,
+     "quando": "20/12",
+     "quem": "Mari",
+     "texto": "Refeito no formato da trend: um mês por slide, só conquistas e momentos bons, uma fonte e um tamanho só, sempre no mesmo lugar. Sem o slide da Fefê, \"e esquiando pela primeira vez\", entram o corte que viralizou, os 3 mil seguidores (foto do bolinho) e os brindes do GymRats. 14 slides."
+    },
+    {
+     "versao": 11,
+     "quando": "22/12",
+     "quem": "Mari",
+     "texto": "Nenhum slide cita mês. Saiu o slide dos waffles (agora são 13). No baile, zoom na foto para cortar o rosto das pessoas de trás."
+    },
+    {
+     "versao": 12,
+     "quando": "22/12",
+     "quem": "Mari",
+     "texto": "Slide 2 com a sua frase: \"maior evento de inovações da indústria de alimentos e suplementos\"."
+    },
+    {
+     "versao": 12,
+     "quando": "23/12",
+     "quem": "Mari",
+     "texto": "Entrou a legenda. As artes não mudaram."
+    },
+    {
+     "versao": 13,
+     "quando": "30/12",
+     "quem": "Mari",
+     "texto": "Refeito do zero, com humor: em vez das conquistas, as desgraças do ano. Fotos e frases novas, 9 slides."
+    },
+    {
+     "versao": 13,
+     "quando": "30/12",
+     "quem": "Mari",
+     "texto": "Foi para o stand-by. A super sacola entra no lugar, em 31/12."
+    }
+   ],
+   "slides": [
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/01.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/02.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/03.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/04.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/05.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/06.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/07.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/08.jpg",
+    "artes/2026-12-31-parece-que-eu-nao-fiz-nada/09.jpg"
+   ],
+   "capa": "artes/2026-12-31-parece-que-eu-nao-fiz-nada/capa.jpg"
+  },
   {
    "id": "standby-sandalia-chanel",
    "titulo": "Meme da sandália descalça da Chanel",
